@@ -72,6 +72,8 @@ export const STIJLEN = {
   // ---------------------------------------------------------------- 2. old barn
   barn: {
     naam: "Old barn", poort: "schuif",
+    foto: { dicht: "beelden/barn-dicht.jpg", open: "beelden/barn-open.jpg", W: 1536, H: 1024, DOOR: { x: 640, y: 485, w: 265, h: 188 }, ROAD: 985, S: 2.75,
+      schuif: { y: 483, h: 192, L: { x: 635, w: 135, naar: 252 }, R: { x: 770, w: 135, naar: 1146 }, open: { x0: 400, x1: 1140, y: 476, h: 198 } } },
     achtergrond: `
       <linearGradient id="h79-lucht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4a7a"/><stop offset=".5" stop-color="#d98a4e"/><stop offset="1" stop-color="#f4c47a"/></linearGradient>
       <rect width="${W}" height="${H}" fill="url(#h79-lucht)"/>

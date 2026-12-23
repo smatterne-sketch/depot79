@@ -63,21 +63,23 @@ export { STIJLEN, STIJL_VOLGORDE };
 function fotoHtml(stijl, st) {
   const f = st.foto, D = f.DOOR, img = (src) => `<image href="${src}" x="0" y="0" width="${f.W}" height="${f.H}" preserveAspectRatio="none"/>`;
   const geo = JSON.stringify({ W: f.W, H: f.H, ROAD: f.ROAD, DOOR: D, S: f.S, BIN: D.y + D.h });
-  const poort = f.poort === "schuif"
-    ? `<g class="h79-poort-l"><g clip-path="url(#h79-links)">${img(f.dicht)}</g></g><g class="h79-poort-r"><g clip-path="url(#h79-rechts)">${img(f.dicht)}</g></g>`
-    : `<g clip-path="url(#h79-opening)"><g class="h79-poort"><g clip-path="url(#h79-opening)">${img(f.dicht)}</g></g></g>`;
-  return `<div class="h79 h79-foto h79-${stijl}" data-stijl="${stijl}" data-geo='${geo}' aria-label="${st.naam}: Hangar79 met voertuigen die aankomen en binnenrijden" role="img">
+  const sc = f.schuif;
+  const poort = sc
+    ? `<g clip-path="url(#h79-openvlak)">${img(f.open)}</g>
+       <g class="h79-poort-l"><g clip-path="url(#h79-links)">${img(f.dicht)}</g></g><g class="h79-poort-r"><g clip-path="url(#h79-rechts)">${img(f.dicht)}</g></g>`
+    : `<g clip-path="url(#h79-opening)">${img(f.open)}</g><g clip-path="url(#h79-opening)"><g class="h79-poort"><g clip-path="url(#h79-opening)">${img(f.dicht)}</g></g></g>`;
+  return `<div class="h79 h79-foto h79-${stijl}" data-stijl="${stijl}" data-geo='${geo}' ${sc ? `data-schuif='${JSON.stringify(sc)}'` : ""} aria-label="${st.naam}: Hangar79 met voertuigen die aankomen en binnenrijden" role="img">
   <svg viewBox="0 0 ${f.W} ${f.H}" preserveAspectRatio="xMidYMax slice" xmlns="${NS}">
     <defs>
       <radialGradient id="h79-licht" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#ffe2a8" stop-opacity=".45"/><stop offset="1" stop-color="#ffe2a8" stop-opacity="0"/></radialGradient>
       <filter id="h79-gloed" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       <clipPath id="h79-opening"><rect x="${D.x}" y="${D.y}" width="${D.w}" height="${D.h}"/></clipPath>
-      <clipPath id="h79-links"><rect x="${D.x}" y="${D.y}" width="${D.w / 2}" height="${D.h}"/></clipPath>
-      <clipPath id="h79-rechts"><rect x="${D.x + D.w / 2}" y="${D.y}" width="${D.w / 2}" height="${D.h}"/></clipPath>
+      ${sc ? `<clipPath id="h79-links"><rect x="${sc.L.x}" y="${sc.y}" width="${sc.L.w}" height="${sc.h}"/></clipPath>
+      <clipPath id="h79-rechts"><rect x="${sc.R.x}" y="${sc.y}" width="${sc.R.w}" height="${sc.h}"/></clipPath>
+      <clipPath id="h79-openvlak"><rect class="h79-openrect" x="${sc.R.x}" y="${sc.open.y}" width="0" height="${sc.open.h}"/></clipPath>` : ""}
       <clipPath id="h79-binnen"><rect class="h79-cliprect" x="0" y="0" width="${f.W}" height="${f.H}"/></clipPath>
     </defs>
     ${img(f.dicht)}
-    <g clip-path="url(#h79-opening)">${img(f.open)}</g>
     ${poort}
     <path d="M${D.x},${D.y + D.h} L${D.x - D.w * 0.25},${f.ROAD - 60} H${D.x + D.w * 1.25} L${D.x + D.w},${D.y + D.h} Z" fill="url(#h79-licht)" class="h79-spill" opacity="0"/>
     <g class="h79-voertuigen" clip-path="url(#h79-binnen)"></g>
@@ -131,9 +133,14 @@ export function startHangar(root) {
   const donker = svg.querySelector(".h79-donker"), spill = svg.querySelector(".h79-spill"), clip = svg.querySelector(".h79-cliprect");
   const rustig = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let open = 0, zichtbaar = true, gestopt = false;
+  const SC = el.dataset.schuif ? JSON.parse(el.dataset.schuif) : null, openRect = svg.querySelector(".h79-openrect");
   const G = el.dataset.geo ? JSON.parse(el.dataset.geo) : { W, H, ROAD, DOOR, S: 1, BIN: 326 }, DR = G.DOOR;
   const zetPoort = (o) => { open = o;
-    if (poort) poort.setAttribute("transform", `translate(0 ${-o * (DR.h - 6 * G.S)})`);
+    if (SC) {
+      poortL.setAttribute("transform", `translate(${o * (SC.L.naar - SC.L.x)} 0)`); poortR.setAttribute("transform", `translate(${o * (SC.R.naar - SC.R.x)} 0)`);
+      const mid = SC.R.x, x0 = mid + o * (SC.open.x0 - mid), x1 = mid + o * (SC.open.x1 - mid);
+      openRect.setAttribute("x", x0); openRect.setAttribute("width", Math.max(0, x1 - x0));
+    } else if (poort) poort.setAttribute("transform", `translate(0 ${-o * (DR.h - 6 * G.S)})`);
     else { poortL.setAttribute("transform", `translate(${-o * (DR.w / 2 + 6)} 0)`); poortR.setAttribute("transform", `translate(${o * (DR.w / 2 + 6)} 0)`); } donker?.setAttribute("opacity", String(0.55 * (1 - o))); spill?.setAttribute("opacity", String(o)); };
   zetPoort(rustig ? 1 : 0);
   if (rustig) { laag.innerHTML = `<g transform="translate(${G.W * 0.2} ${G.ROAD}) scale(${G.S})">${CAPRI}</g><g transform="translate(${G.W * 0.69} ${G.ROAD}) scale(${G.S})">${CAMPER}</g>`; return; }
