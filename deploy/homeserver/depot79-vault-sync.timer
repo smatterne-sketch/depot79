@@ -1,0 +1,9 @@
+[Unit]
+Description=Depot 79 vault-sync elke 10 minuten
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=10min
+
+[Install]
+WantedBy=timers.target

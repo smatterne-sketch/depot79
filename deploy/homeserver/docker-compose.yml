@@ -1,0 +1,39 @@
+# Depot 79 op de homeserver met een eigen Tailscale-toestel "depot79"
+# -> https://depot79.tail479979.ts.net  (ALLEEN binnen het tailnet, geen Funnel).
+# De app heeft geen poort op de host; alleen de sidecar bereikt hem.
+name: depot79
+services:
+  depot79-app:
+    image: depot79-app:latest
+    container_name: depot79-app
+    env_file:
+      - path: /opt/depot79/app.env
+        required: false
+    volumes:
+      - /opt/depot79/vault:/vault            # vault-clone: Projects/Depot 79/Garage
+      - /opt/depot79/prive:/prive            # VIN/kenteken, facturen, bestanden: nooit in git
+    networks: [depot79]
+    read_only: true
+    tmpfs: [/tmp]
+    restart: unless-stopped
+
+  depot79-ts:
+    image: tailscale/tailscale:stable
+    container_name: depot79-ts
+    hostname: depot79
+    environment:
+      TS_HOSTNAME: depot79
+      TS_STATE_DIR: /var/lib/tailscale
+      TS_USERSPACE: "true"
+      TS_AUTH_ONCE: "true"
+      TS_SERVE_CONFIG: /config/serve.json
+    volumes:
+      - /opt/depot79/ts-state:/var/lib/tailscale
+      - /opt/depot79/src/deploy/homeserver/ts-serve.json:/config/serve.json:ro
+    networks: [depot79]
+    depends_on: [depot79-app]
+    restart: unless-stopped
+
+networks:
+  depot79:
+    name: depot79

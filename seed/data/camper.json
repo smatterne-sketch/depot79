@@ -1,0 +1,298 @@
+{
+  "voertuig": {
+    "slug": "camper",
+    "naam": "Sovereign",
+    "volledige_naam": "McLouis Sovereign 481G",
+    "type": "camper",
+    "icoon": "camper",
+    "kleur": "#c9822b",
+    "merk": "McLouis",
+    "model": "Sovereign 481G (half-integraal)",
+    "uitvoering": "",
+    "bouwjaar": 2021,
+    "brandstof": "diesel",
+    "teller": {
+      "eenheid": "km",
+      "waarde": null,
+      "exact": false,
+      "weergave": "",
+      "datum": null
+    },
+    "rol": "Camper voor het gezin; reserve-vervoer naar de Pyreneeën als de Multivan niet hersteld is.",
+    "specs": [
+      {
+        "label": "Type",
+        "waarde": "Half-integraal (geen Carat)",
+        "zeker": true
+      },
+      {
+        "label": "Motor",
+        "waarde": "160 pk diesel",
+        "zeker": true
+      },
+      {
+        "label": "Versnellingsbak",
+        "waarde": "Automaat",
+        "zeker": true
+      },
+      {
+        "label": "Basis",
+        "waarde": "Fiat Ducato (te bevestigen)",
+        "zeker": false
+      }
+    ],
+    "uitrusting": [
+      {
+        "naam": "Fietsendrager voor 4 fietsen",
+        "notitie": "Optie",
+        "zeker": true
+      },
+      {
+        "naam": "Grote luifel",
+        "notitie": "",
+        "zeker": true
+      },
+      {
+        "naam": "Zonnepaneel",
+        "notitie": "",
+        "zeker": true
+      },
+      {
+        "naam": "Trigas-alarm",
+        "notitie": "",
+        "zeker": true
+      },
+      {
+        "naam": "Vierseizoensbanden met sneeuwvlok (3PMSF)",
+        "notitie": "Ok voor loi Montagne",
+        "zeker": true
+      }
+    ],
+    "kernwaarde": null,
+    "presets": [
+      "ELECTRICAL"
+    ],
+    "aandacht": [],
+    "notities": ""
+  },
+  "onderdelen": [],
+  "werken": [],
+  "onderhoud": [
+    {
+      "id": "oh-048",
+      "naam": "Onderhoudsbeurt basisvoertuig",
+      "systeem": "motor",
+      "interval_km": 45000,
+      "interval_maanden": 12,
+      "interval_uren": null,
+      "laatste_datum": null,
+      "laatste_km": null,
+      "laatste_uren": null,
+      "vaste_datum": null,
+      "bron": "Gangbare waarde, nog te bevestigen met officiële bron",
+      "bron_status": "te bevestigen",
+      "praktijkadvies": "",
+      "waarschuw_km": 2000,
+      "waarschuw_dagen": 30,
+      "actief": true,
+      "notities": ""
+    },
+    {
+      "id": "oh-049",
+      "naam": "Vochtcontrole opbouw (dichtheidsgarantie)",
+      "systeem": "opbouw",
+      "interval_km": null,
+      "interval_maanden": 12,
+      "interval_uren": null,
+      "laatste_datum": null,
+      "laatste_km": null,
+      "laatste_uren": null,
+      "vaste_datum": null,
+      "bron": "Gangbare waarde, nog te bevestigen met officiële bron",
+      "bron_status": "te bevestigen",
+      "praktijkadvies": "Jaarlijks verplicht voor de dichtheidsgarantie van de meeste bouwers.",
+      "waarschuw_km": 2000,
+      "waarschuw_dagen": 30,
+      "actief": true,
+      "notities": ""
+    },
+    {
+      "id": "oh-050",
+      "naam": "Gasinstallatie nazicht + slangen/drukregelaar",
+      "systeem": "gas",
+      "interval_km": null,
+      "interval_maanden": 24,
+      "interval_uren": null,
+      "laatste_datum": null,
+      "laatste_km": null,
+      "laatste_uren": null,
+      "vaste_datum": null,
+      "bron": "Gangbare waarde, nog te bevestigen met officiële bron",
+      "bron_status": "te bevestigen",
+      "praktijkadvies": "Gasslang en regelaar: vervangdatum staat erop gedrukt.",
+      "waarschuw_km": 2000,
+      "waarschuw_dagen": 30,
+      "actief": true,
+      "notities": ""
+    },
+    {
+      "id": "oh-051",
+      "naam": "Trigas-/rookmelder testen",
+      "systeem": "veiligheid",
+      "interval_km": null,
+      "interval_maanden": 12,
+      "interval_uren": null,
+      "laatste_datum": null,
+      "laatste_km": null,
+      "laatste_uren": null,
+      "vaste_datum": null,
+      "bron": "Gangbare waarde, nog te bevestigen met officiële bron",
+      "bron_status": "te bevestigen",
+      "praktijkadvies": "",
+      "waarschuw_km": 2000,
+      "waarschuw_dagen": 30,
+      "actief": true,
+      "notities": ""
+    },
+    {
+      "id": "oh-052",
+      "naam": "Watersysteem ontsmetten / winterklaar (aftappen)",
+      "systeem": "water",
+      "interval_km": null,
+      "interval_maanden": 12,
+      "interval_uren": null,
+      "laatste_datum": null,
+      "laatste_km": null,
+      "laatste_uren": null,
+      "vaste_datum": null,
+      "bron": "Gangbare waarde, nog te bevestigen met officiële bron",
+      "bron_status": "te bevestigen",
+      "praktijkadvies": "",
+      "waarschuw_km": 2000,
+      "waarschuw_dagen": 30,
+      "actief": true,
+      "notities": ""
+    },
+    {
+      "id": "oh-053",
+      "naam": "Zonnepaneel reinigen + laadregelaar check",
+      "systeem": "elektrisch",
+      "interval_km": null,
+      "interval_maanden": 12,
+      "interval_uren": null,
+      "laatste_datum": null,
+      "laatste_km": null,
+      "laatste_uren": null,
+      "vaste_datum": null,
+      "bron": "Gangbare waarde, nog te bevestigen met officiële bron",
+      "bron_status": "te bevestigen",
+      "praktijkadvies": "",
+      "waarschuw_km": 2000,
+      "waarschuw_dagen": 30,
+      "actief": true,
+      "notities": ""
+    },
+    {
+      "id": "oh-054",
+      "naam": "Luifel nazicht",
+      "systeem": "opbouw",
+      "interval_km": null,
+      "interval_maanden": 12,
+      "interval_uren": null,
+      "laatste_datum": null,
+      "laatste_km": null,
+      "laatste_uren": null,
+      "vaste_datum": null,
+      "bron": "Gangbare waarde, nog te bevestigen met officiële bron",
+      "bron_status": "te bevestigen",
+      "praktijkadvies": "",
+      "waarschuw_km": 2000,
+      "waarschuw_dagen": 30,
+      "actief": true,
+      "notities": ""
+    },
+    {
+      "id": "oh-055",
+      "naam": "Banden: ouderdom (max ±6 jaar) en druk",
+      "systeem": "onderstel",
+      "interval_km": null,
+      "interval_maanden": 6,
+      "interval_uren": null,
+      "laatste_datum": null,
+      "laatste_km": null,
+      "laatste_uren": null,
+      "vaste_datum": null,
+      "bron": "Gangbare waarde, nog te bevestigen met officiële bron",
+      "bron_status": "te bevestigen",
+      "praktijkadvies": "",
+      "waarschuw_km": 2000,
+      "waarschuw_dagen": 30,
+      "actief": true,
+      "notities": ""
+    },
+    {
+      "id": "oh-056",
+      "naam": "Technische keuring",
+      "systeem": "keuring",
+      "interval_km": null,
+      "interval_maanden": 12,
+      "interval_uren": null,
+      "laatste_datum": null,
+      "laatste_km": null,
+      "laatste_uren": null,
+      "vaste_datum": null,
+      "bron": "Belgische keuring: datum van keuringsbewijs overnemen",
+      "bron_status": "te bevestigen",
+      "praktijkadvies": "",
+      "waarschuw_km": 2000,
+      "waarschuw_dagen": 30,
+      "actief": true,
+      "notities": ""
+    }
+  ],
+  "documenten": [
+    {
+      "id": "d-057",
+      "titel": "Inschrijvingsbewijs",
+      "type": "officieel",
+      "datum": null,
+      "status": "papier",
+      "bestand": null,
+      "locatie": "",
+      "notities": ""
+    },
+    {
+      "id": "d-058",
+      "titel": "Verzekeringsattest",
+      "type": "verzekering",
+      "datum": null,
+      "status": "nog_te_digitaliseren",
+      "bestand": null,
+      "locatie": "",
+      "notities": ""
+    },
+    {
+      "id": "d-059",
+      "titel": "Handleiding opbouw McLouis",
+      "type": "handleiding",
+      "datum": null,
+      "status": "papier",
+      "bestand": null,
+      "locatie": "",
+      "notities": ""
+    },
+    {
+      "id": "d-060",
+      "titel": "Garantieboekje vochtcontrole",
+      "type": "keuring",
+      "datum": null,
+      "status": "papier",
+      "bestand": null,
+      "locatie": "",
+      "notities": ""
+    }
+  ],
+  "storingen": [],
+  "metingen": [],
+  "beslissingen": []
+}

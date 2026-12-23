@@ -1,0 +1,199 @@
+{
+  "voertuig": {
+    "slug": "boot",
+    "naam": "ProStar",
+    "volledige_naam": "MasterCraft ProStar 190",
+    "type": "boot",
+    "icoon": "boot",
+    "kleur": "#1b8fb8",
+    "merk": "MasterCraft",
+    "model": "ProStar 190",
+    "uitvoering": "",
+    "bouwjaar": 2000,
+    "brandstof": "benzine",
+    "teller": {
+      "eenheid": "uur",
+      "waarde": null,
+      "exact": false,
+      "weergave": "",
+      "datum": null
+    },
+    "rol": "Ski-/wakeboot; getrokken door de Multivan.",
+    "specs": [
+      {
+        "label": "Motor",
+        "waarde": "Inboard benzine (type en vermogen te bevestigen)",
+        "zeker": false
+      },
+      {
+        "label": "Trailer",
+        "waarde": "Boottrailer (gegevens aanvullen)",
+        "zeker": false
+      }
+    ],
+    "uitrusting": [],
+    "kernwaarde": {
+      "naam": "Motoruren",
+      "eenheid": "uur",
+      "preset": "MOTORUREN"
+    },
+    "presets": [
+      "MOTORUREN"
+    ],
+    "aandacht": [],
+    "notities": "Onderhoud per seizoen en per motoruren in plaats van kilometers."
+  },
+  "onderdelen": [],
+  "werken": [],
+  "onderhoud": [
+    {
+      "id": "oh-061",
+      "naam": "Motorolie + filter",
+      "systeem": "motor",
+      "interval_km": null,
+      "interval_maanden": 12,
+      "interval_uren": 50,
+      "laatste_datum": null,
+      "laatste_km": null,
+      "laatste_uren": null,
+      "vaste_datum": null,
+      "bron": "Gangbare waarde, nog te bevestigen met officiële bron",
+      "bron_status": "te bevestigen",
+      "praktijkadvies": "",
+      "waarschuw_km": 2000,
+      "waarschuw_dagen": 30,
+      "actief": true,
+      "notities": ""
+    },
+    {
+      "id": "oh-062",
+      "naam": "Impeller (koelwaterpomp)",
+      "systeem": "koeling",
+      "interval_km": null,
+      "interval_maanden": 24,
+      "interval_uren": 100,
+      "laatste_datum": null,
+      "laatste_km": null,
+      "laatste_uren": null,
+      "vaste_datum": null,
+      "bron": "Gangbare waarde, nog te bevestigen met officiële bron",
+      "bron_status": "te bevestigen",
+      "praktijkadvies": "",
+      "waarschuw_km": 2000,
+      "waarschuw_dagen": 30,
+      "actief": true,
+      "notities": ""
+    },
+    {
+      "id": "oh-063",
+      "naam": "Winterklaar maken (aftappen, conserveren)",
+      "systeem": "seizoen",
+      "interval_km": null,
+      "interval_maanden": 12,
+      "interval_uren": null,
+      "laatste_datum": null,
+      "laatste_km": null,
+      "laatste_uren": null,
+      "vaste_datum": null,
+      "bron": "Gangbare waarde, nog te bevestigen met officiële bron",
+      "bron_status": "te bevestigen",
+      "praktijkadvies": "Elk najaar vóór de eerste vorst.",
+      "waarschuw_km": 2000,
+      "waarschuw_dagen": 30,
+      "actief": true,
+      "notities": ""
+    },
+    {
+      "id": "oh-064",
+      "naam": "Seizoensstart: accu, bougies, riemen, lekcheck",
+      "systeem": "seizoen",
+      "interval_km": null,
+      "interval_maanden": 12,
+      "interval_uren": null,
+      "laatste_datum": null,
+      "laatste_km": null,
+      "laatste_uren": null,
+      "vaste_datum": null,
+      "bron": "Gangbare waarde, nog te bevestigen met officiële bron",
+      "bron_status": "te bevestigen",
+      "praktijkadvies": "",
+      "waarschuw_km": 2000,
+      "waarschuw_dagen": 30,
+      "actief": true,
+      "notities": ""
+    },
+    {
+      "id": "oh-065",
+      "naam": "Trailer: wiellagers, banden, verlichting",
+      "systeem": "trailer",
+      "interval_km": null,
+      "interval_maanden": 12,
+      "interval_uren": null,
+      "laatste_datum": null,
+      "laatste_km": null,
+      "laatste_uren": null,
+      "vaste_datum": null,
+      "bron": "Gangbare waarde, nog te bevestigen met officiële bron",
+      "bron_status": "te bevestigen",
+      "praktijkadvies": "",
+      "waarschuw_km": 2000,
+      "waarschuw_dagen": 30,
+      "actief": true,
+      "notities": ""
+    },
+    {
+      "id": "oh-066",
+      "naam": "Trailer: keuring (indien vereist voor gewicht)",
+      "systeem": "keuring",
+      "interval_km": null,
+      "interval_maanden": 12,
+      "interval_uren": null,
+      "laatste_datum": null,
+      "laatste_km": null,
+      "laatste_uren": null,
+      "vaste_datum": null,
+      "bron": "Te bevestigen of de trailer keuringsplichtig is",
+      "bron_status": "te bevestigen",
+      "praktijkadvies": "",
+      "waarschuw_km": 2000,
+      "waarschuw_dagen": 30,
+      "actief": true,
+      "notities": ""
+    }
+  ],
+  "documenten": [
+    {
+      "id": "d-067",
+      "titel": "Eigendomsbewijs boot",
+      "type": "aankoop",
+      "datum": null,
+      "status": "papier",
+      "bestand": null,
+      "locatie": "",
+      "notities": ""
+    },
+    {
+      "id": "d-068",
+      "titel": "Inschrijving trailer",
+      "type": "officieel",
+      "datum": null,
+      "status": "papier",
+      "bestand": null,
+      "locatie": "",
+      "notities": ""
+    },
+    {
+      "id": "d-069",
+      "titel": "Verzekering boot",
+      "type": "verzekering",
+      "datum": null,
+      "status": "nog_te_digitaliseren",
+      "bestand": null,
+      "locatie": "",
+      "notities": ""
+    }
+  ],
+  "storingen": [],
+  "metingen": [],
+  "beslissingen": []
+}

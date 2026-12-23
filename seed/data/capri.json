@@ -1,0 +1,190 @@
+{
+  "voertuig": {
+    "slug": "capri",
+    "naam": "Capri",
+    "volledige_naam": "Ford Capri Premium",
+    "type": "auto",
+    "icoon": "ev",
+    "kleur": "#15a37a",
+    "merk": "Ford",
+    "model": "Capri (elektrisch)",
+    "uitvoering": "Premium",
+    "bouwjaar": 2025,
+    "brandstof": "elektrisch",
+    "teller": {
+      "eenheid": "km",
+      "waarde": null,
+      "exact": false,
+      "weergave": "",
+      "datum": null
+    },
+    "rol": "Bedrijfswagen van Eurofleet Consult. Niet geschikt voor 6 personen of de boot.",
+    "specs": [
+      {
+        "label": "Aandrijving",
+        "waarde": "Volledig elektrisch",
+        "zeker": true
+      },
+      {
+        "label": "Accupakket",
+        "waarde": "Capaciteit te bevestigen (kWh)",
+        "zeker": false
+      },
+      {
+        "label": "Eigendom",
+        "waarde": "Werkgever Eurofleet Consult (lease/bedrijfswagen)",
+        "zeker": true
+      },
+      {
+        "label": "App",
+        "waarde": "FordPass",
+        "zeker": true
+      }
+    ],
+    "uitrusting": [],
+    "kernwaarde": {
+      "naam": "Laadstand",
+      "eenheid": "%",
+      "preset": "LAADSTAND"
+    },
+    "presets": [
+      "LAADSTAND"
+    ],
+    "aandacht": [],
+    "notities": "Laadstand komt nog handmatig: FordConnect-ontwikkelaarsregistratie lukte niet (13/12/2026). Onderhoud en keuring lopen mogelijk via Eurofleet/leasemaatschappij: te bevestigen."
+  },
+  "onderdelen": [],
+  "werken": [],
+  "onderhoud": [
+    {
+      "id": "oh-040",
+      "naam": "Ford onderhoudsbeurt",
+      "systeem": "algemeen",
+      "interval_km": 30000,
+      "interval_maanden": 24,
+      "interval_uren": null,
+      "laatste_datum": null,
+      "laatste_km": null,
+      "laatste_uren": null,
+      "vaste_datum": null,
+      "bron": "Gangbare waarde, nog te bevestigen met officiële bron",
+      "bron_status": "te bevestigen",
+      "praktijkadvies": "",
+      "waarschuw_km": 2000,
+      "waarschuw_dagen": 30,
+      "actief": true,
+      "notities": "Via werkgever/lease? Te bevestigen."
+    },
+    {
+      "id": "oh-041",
+      "naam": "Remvloeistof",
+      "systeem": "remmen",
+      "interval_km": null,
+      "interval_maanden": 24,
+      "interval_uren": null,
+      "laatste_datum": null,
+      "laatste_km": null,
+      "laatste_uren": null,
+      "vaste_datum": null,
+      "bron": "Gangbare waarde, nog te bevestigen met officiële bron",
+      "bron_status": "te bevestigen",
+      "praktijkadvies": "",
+      "waarschuw_km": 2000,
+      "waarschuw_dagen": 30,
+      "actief": true,
+      "notities": ""
+    },
+    {
+      "id": "oh-042",
+      "naam": "Interieurfilter",
+      "systeem": "comfort",
+      "interval_km": null,
+      "interval_maanden": 12,
+      "interval_uren": null,
+      "laatste_datum": null,
+      "laatste_km": null,
+      "laatste_uren": null,
+      "vaste_datum": null,
+      "bron": "Gangbare waarde, nog te bevestigen met officiële bron",
+      "bron_status": "te bevestigen",
+      "praktijkadvies": "",
+      "waarschuw_km": 2000,
+      "waarschuw_dagen": 30,
+      "actief": true,
+      "notities": ""
+    },
+    {
+      "id": "oh-043",
+      "naam": "Banden (diepte, wissel zomer/winter)",
+      "systeem": "onderstel",
+      "interval_km": null,
+      "interval_maanden": 6,
+      "interval_uren": null,
+      "laatste_datum": null,
+      "laatste_km": null,
+      "laatste_uren": null,
+      "vaste_datum": null,
+      "bron": "Gangbare waarde, nog te bevestigen met officiële bron",
+      "bron_status": "te bevestigen",
+      "praktijkadvies": "",
+      "waarschuw_km": 2000,
+      "waarschuw_dagen": 30,
+      "actief": true,
+      "notities": ""
+    },
+    {
+      "id": "oh-044",
+      "naam": "Software-updates (FordPass/OTA)",
+      "systeem": "elektrisch",
+      "interval_km": null,
+      "interval_maanden": 3,
+      "interval_uren": null,
+      "laatste_datum": null,
+      "laatste_km": null,
+      "laatste_uren": null,
+      "vaste_datum": null,
+      "bron": "Gangbare waarde, nog te bevestigen met officiële bron",
+      "bron_status": "te bevestigen",
+      "praktijkadvies": "",
+      "waarschuw_km": 2000,
+      "waarschuw_dagen": 7,
+      "actief": true,
+      "notities": ""
+    }
+  ],
+  "documenten": [
+    {
+      "id": "d-045",
+      "titel": "Bedrijfswagen-/leasecontract",
+      "type": "aankoop",
+      "datum": null,
+      "status": "verwijzing",
+      "bestand": null,
+      "locatie": "Eurofleet",
+      "notities": ""
+    },
+    {
+      "id": "d-046",
+      "titel": "Verzekeringsattest",
+      "type": "verzekering",
+      "datum": null,
+      "status": "nog_te_digitaliseren",
+      "bestand": null,
+      "locatie": "",
+      "notities": ""
+    },
+    {
+      "id": "d-047",
+      "titel": "Laadpas en laadkabels",
+      "type": "overig",
+      "datum": null,
+      "status": "verwijzing",
+      "bestand": null,
+      "locatie": "",
+      "notities": ""
+    }
+  ],
+  "storingen": [],
+  "metingen": [],
+  "beslissingen": []
+}
