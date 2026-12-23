@@ -3,13 +3,17 @@ import { api, e, badge, teller, ICOON, datum, nl } from "../ui.js";
 import { hangarHtml, startHangar } from "../hangar.js";
 import { momentVanuitGarage } from "./verhaal.js";
 
+// Svens eigen uitgeknipte voertuigfoto's (ook gebruikt in de garagescène)
+const SPRITE = { multivan: "beelden/multivan.webp", capri: "beelden/capri.webp", camper: "beelden/camper.webp", boot: "beelden/boot-trailer.webp" };
+
 export async function garageView() {
   const { voertuigen } = await api("/api/garage");
   const open = voertuigen.flatMap((v) => v.status.open_storingen.map((s) => ({ ...s, v: v.voertuig })));
   const kaarten = voertuigen.map(({ voertuig: v, status: st, kern }) => {
+    if (!kern && v.kernwaarde?.eenheid === v.teller?.eenheid && v.teller?.waarde != null) kern = { waarde: v.teller.waarde, eenheid: v.teller.eenheid, datum: v.teller.datum };
     const eerst = st.eerstvolgende;
     return `<a class="kaart vk" href="#/v/${e(v.slug)}" style="--vk:${e(v.kleur)}" data-voertuig="${e(v.slug)}">
-      <div class="beeld">${v.foto ? `<img src="/api/bestand/${encodeURIComponent(v.foto)}" alt="">` : ICOON[v.icoon] || ICOON.bus}
+      <div class="beeld">${v.foto ? `<img src="/api/bestand/${encodeURIComponent(v.foto)}" alt="">` : SPRITE[v.slug] ? `<img class="uitgeknipt" src="${SPRITE[v.slug]}" alt="${e(v.volledige_naam)}">` : ICOON[v.icoon] || ICOON.bus}
         <span class="teller">${e(teller(v))}</span></div>
       <div class="inhoud">
         <h2>${e(v.volledige_naam)}</h2>
