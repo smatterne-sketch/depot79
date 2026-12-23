@@ -54,7 +54,7 @@ const FOTO = {
   multivan: null, // volgt
   trailer: { href: "beelden/boot-trailer.webp", w: 270, h: 114 },
   camper: { href: "beelden/camper.webp", w: 262, h: 107 },
-  capri: null, // volgt
+  capri: { href: "beelden/capri.webp", w: 172, h: 65 },
 };
 const sprite = (f, x = 0) => `<image href="${f.href}" x="${x}" y="${-f.h}" width="${f.w}" height="${f.h}" preserveAspectRatio="none"/>`;
 const MULTIVAN_LIJF = MULTIVAN.replace(/<g class="h79-trailer">[\s\S]*?<\/g>/, "");
