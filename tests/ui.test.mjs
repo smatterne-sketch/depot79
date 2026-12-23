@@ -165,12 +165,67 @@ try {
   await ga(p, "/"); assert.ok((await tekst(p)).includes("78 %")); ok("Capri: laadstand noteren verschijnt op de garagekaart");
   for (const s of ["capri", "camper", "boot"]) { await ga(p, `/v/${s}`); await shot(p, `10-${s}-overzicht-ipad`); await ga(p, `/v/${s}/onderhoud`); await shot(p, `11-${s}-onderhoud-ipad`); }
 
+  // 12b. levensverhaal: verhaal, moment met foto (EXIF-datum) + video, lightbox, fotoboek, delen vanuit Android
+  {
+    const jpg = Buffer.from(await p.evaluate(async () => { const c = document.createElement("canvas"); c.width = 1600; c.height = 1000; const x = c.getContext("2d");
+      const g = x.createLinearGradient(0, 0, 1600, 1000); g.addColorStop(0, "#2f6fde"); g.addColorStop(1, "#e0741f"); x.fillStyle = g; x.fillRect(0, 0, 1600, 1000);
+      x.fillStyle = "#fff"; x.font = "bold 120px sans-serif"; x.fillText("Pyreneeën", 300, 540);
+      return [...new Uint8Array(await (await new Promise((r) => c.toBlob(r, "image/jpeg", 0.9))).arrayBuffer())]; }));
+    // EXIF APP1 met DateTime 2025:08:14 invoegen na SOI
+    const dt = Buffer.from("2025:08:14 10:30:00\0", "latin1"), tiff = Buffer.alloc(8 + 2 + 12 + 4);
+    tiff.write("II", 0, "latin1"); tiff.writeUInt16LE(42, 2); tiff.writeUInt32LE(8, 4); tiff.writeUInt16LE(1, 8);
+    tiff.writeUInt16LE(0x0132, 10); tiff.writeUInt16LE(2, 12); tiff.writeUInt32LE(20, 14); tiff.writeUInt32LE(26, 18); tiff.writeUInt32LE(0, 22);
+    const app1data = Buffer.concat([Buffer.from("Exif\0\0", "latin1"), tiff, dt]);
+    const app1 = Buffer.concat([Buffer.from([0xff, 0xe1]), Buffer.from([(app1data.length + 2) >> 8, (app1data.length + 2) & 255]), app1data]);
+    const fotoF = path.join(tmp, "IMG_2025.jpg"); fs.writeFileSync(fotoF, Buffer.concat([jpg.subarray(0, 2), app1, jpg.subarray(2)]));
+    const webm = await p.evaluate(async () => { try { const c = document.createElement("canvas"); c.width = 320; c.height = 180; const x = c.getContext("2d");
+      const rec = new MediaRecorder(c.captureStream(15), { mimeType: "video/webm" }); const delen = []; rec.ondataavailable = (ev) => delen.push(ev.data); rec.start(100);
+      for (let i = 0; i < 25; i++) { x.fillStyle = `hsl(${i * 14},70%,50%)`; x.fillRect(0, 0, 320, 180); await new Promise((r) => setTimeout(r, 66)); }
+      rec.stop(); await new Promise((r) => (rec.onstop = r)); return [...new Uint8Array(await new Blob(delen).arrayBuffer())]; } catch { return null; } });
+    const videoF = webm && webm.length > 500 ? path.join(tmp, "rit.webm") : null; if (videoF) fs.writeFileSync(videoF, Buffer.from(webm));
+
+    await ga(p, "/v/multivan/verhaal"); await klik(p, '[data-v="verhaal"]');
+    await vulForm(p, { titel: "Roadtrip Pyreneeën", van: "2026-12-26", tot: "2027-01-03", locatie: "Maasmechelen → Ayzac-Ost", intro: "Met z'n zessen naar de bergen." });
+    await p.$eval(".modaal [type=submit]", (b) => b.click()); await p.waitForFunction(() => location.hash.includes("/verhaal/st") || /\/verhaal\/ve-/.test(location.hash), { timeout: 8000 });
+    await p.waitForSelector('[data-v="moment"]'); await klik(p, '[data-v="moment"]'); await p.waitForSelector("#f-media");
+    await (await p.$("#f-media")).uploadFile(...[fotoF, videoF].filter(Boolean));
+    await p.$eval('.modaal [name="bijschrift"]', (x) => { x.value = "Sneeuwkettingen voor het eerst opgelegd, de kinderen juichten."; });
+    await p.$eval('.modaal [name="locatie"]', (x) => { x.value = "Cauterets"; });
+    await p.$eval(".modaal [type=submit]", (b) => b.click()); await p.waitForFunction(() => !document.querySelector(".modaal"), { timeout: 30000 }); await new Promise((r) => setTimeout(r, 700));
+    t = await tekst(p); assert.ok(t.includes("14 aug 2025") && t.includes("Sneeuwkettingen") && t.includes("Cauterets"), "EXIF-datum + bijschrift: " + t.slice(0, 300));
+    assert.equal(await p.$$eval(".vl-m", (l) => l.length), videoF ? 2 : 1);
+    await shot(p, "18-verhaal-ipad");
+    await p.$eval(".vl-m", (b) => b.click()); await p.waitForSelector(".lb img");
+    await p.waitForFunction(() => document.querySelector(".lb img").naturalWidth > 0); await shot(p, "19-lightbox-foto");
+    if (videoF) { await p.$eval(".lb-volgende", (b) => b.click()); await p.waitForSelector(".lb video");
+      await p.waitForFunction(() => document.querySelector(".lb video").readyState >= 1, { timeout: 10000 }); }
+    await p.keyboard.press("Escape");
+    ok(`levensverhaal: verhaal + moment met foto (datum uit EXIF)${videoF ? " en video (speelt af via Range)" : " (video: MediaRecorder niet beschikbaar in deze browser)"}, lightbox`);
+    // oude foto met alleen jaar
+    await ga(p, "/v/multivan/verhaal"); await klik(p, '[data-v="moment"]'); await p.waitForSelector("#f-media"); await (await p.$("#f-media")).uploadFile(fotoF);
+    await vulForm(p, { datum: "2015-06-01", precisie: "jaar", bijschrift: "Bij de vorige eigenaar (foto uit de advertentie)" }); await p.$eval(".modaal [type=submit]", (b) => b.click());
+    await p.waitForFunction(() => !document.querySelector(".modaal"), { timeout: 20000 }); await new Promise((r) => setTimeout(r, 600));
+    t = await tekst(p); assert.ok(t.includes("2015") && t.includes("Roadtrip Pyreneeën"), t.slice(0, 400)); await shot(p, "20-verhaal-tab-ipad");
+    await ga(p, "/v/multivan/fotoboek"); t = await tekst(p); assert.ok(t.includes("Het verhaal van de Multivan") && t.includes("Roadtrip Pyreneeën") && t.includes("2015"));
+    await shot(p, "21-fotoboek-ipad"); ok("oude foto met alleen jaar, fotoboek met verhalen als hoofdstukken");
+    // Android: Delen -> Depot 79 (de service worker zet het bestand in cache 'depot79-deel')
+    await p.evaluate(async (b64) => { const c = await caches.open("depot79-deel"); const bin = Uint8Array.from(atob(b64), (x) => x.charCodeAt(0));
+      await c.put("/deel-bestand/0", new Response(new Blob([bin], { type: "image/jpeg" }), { headers: { "Content-Type": "image/jpeg", "X-Naam": "gedeeld.jpg", "X-Datum": "" } })); }, fs.readFileSync(fotoF).toString("base64"));
+    await ga(p, "/deel"); assert.ok((await tekst(p)).includes("1 bestand gedeeld")); await klik(p, '[data-kies="camper"]');
+    await p.waitForSelector(".modaal"); await p.$eval('.modaal [name="bijschrift"]', (x) => { x.value = "Gedeeld vanuit de galerij"; });
+    await p.$eval(".modaal [type=submit]", (b) => b.click()); await p.waitForFunction(() => location.hash.includes("/v/camper/verhaal"), { timeout: 20000 }); await new Promise((r) => setTimeout(r, 500));
+    assert.ok((await tekst(p)).includes("Gedeeld vanuit de galerij")); assert.equal(await p.evaluate(async () => (await (await caches.open("depot79-deel")).keys()).length), 0);
+    ok("delen vanuit de galerij (Android share target) komt bij het gekozen voertuig");
+  }
+
   // 13. privé + AI-export
   await ga(p, "/v/multivan/wie"); await klik(p, '[data-actie="prive"]'); await vulForm(p, { vin: "WV2ZZZ7HZEH099999", kenteken: "1-XYZ-123" }); await opslaan(p);
   assert.ok(!(await tekst(p)).includes("WV2ZZZ7HZEH099999"), "VIN standaard gemaskeerd");
   await ga(p, "/export"); await shot(p, "12-export-ipad");
   const md = await p.evaluate(async () => (await fetch("/api/export/alles.md")).text());
   assert.ok(md.includes("P0088") && md.includes("1.969 bar") && md.includes("Overdruk bevestigd"), "diagnose + conclusie in export");
+  assert.ok(md.includes("Sneeuwkettingen voor het eerst") && md.includes("Roadtrip Pyreneeën"), "levensverhaal in export");
+  assert.ok(!/IMG_2025|rit\.webm|weergave-|thumb-/.test(md), "geen mediabestanden in AI-export");
   for (const x of ["WV2ZZZ7HZEH099999", "1-XYZ-123", "Dieselspecialist X", "F2025-77", "3450", "keuring.pdf"]) assert.ok(!md.includes(x), `lek in AI-export: ${x}`);
   fs.writeFileSync(path.join(OUT, "voorbeeld-ai-export.md"), md);
   ok("AI-export: diagnose en conclusies wel, VIN/kenteken/facturen/bestanden niet");

@@ -8,6 +8,12 @@
   "background_color": "#121417",
   "theme_color": "#e0741f",
   "lang": "nl-BE",
+  "share_target": {
+    "action": "/deel",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": { "title": "titel", "text": "tekst", "files": [{ "name": "media", "accept": ["image/*", "video/*"] }] }
+  },
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },

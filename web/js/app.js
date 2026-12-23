@@ -6,12 +6,16 @@ import { storingView } from "./views/storing.js";
 import { logView, metingView } from "./views/log.js";
 import { kostenView } from "./views/kosten.js";
 import { exportView } from "./views/export.js";
+import { verhaalView, fotoboekView, deelView } from "./views/verhaal.js";
 
 const ROUTES = [
   [/^\/?$/, garageView, "garage"],
   [/^\/v\/([\w-]+)\/storing\/([\w-]+)$/, (m) => storingView(m[1], m[2]), "garage"],
   [/^\/v\/([\w-]+)\/log\/([\w-]+)$/, (m) => logView(m[1], m[2], m.query), "garage"],
   [/^\/v\/([\w-]+)\/meting\/([\w-]+)$/, (m) => metingView(m[1], m[2]), "garage"],
+  [/^\/v\/([\w-]+)\/verhaal\/([\w-]+)$/, (m) => verhaalView(m[1], m[2]), "garage"],
+  [/^\/v\/([\w-]+)\/fotoboek$/, (m) => fotoboekView(m[1], m.query), "garage"],
+  [/^\/deel$/, (m) => deelView(m), "garage"],
   [/^\/v\/([\w-]+)(?:\/(\w+))?$/, (m) => voertuigView(m[1], m[2] || "overzicht"), "garage"],
   [/^\/kosten$/, kostenView, "kosten"],
   [/^\/export$/, exportView, "export"],

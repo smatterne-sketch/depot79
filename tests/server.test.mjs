@@ -195,3 +195,32 @@ function execAll(dir) {
   }
   return s;
 }
+
+test("momenten en verhalen: vage datum, verhaal verwijderen laat momenten staan, export zonder mediabestanden", async () => {
+  const v = await call("POST", "/api/voertuig/multivan/verhalen", { titel: "Roadtrip Pyreneeën", van: "2026-12-26", tot: "2027-01-03", locatie: "Ayzac-Ost", intro: "Met z'n zessen naar de sneeuw." });
+  assert.equal(v.status, 200);
+  const m1 = await call("POST", "/api/voertuig/multivan/momenten", { datum: "2019", bijschrift: "Oude foto, jaar geschat", media: [{ type: "foto", ref: "multivan/x-foto.jpg", thumb: "multivan/x-thumb.jpg" }] });
+  assert.equal(m1.body.datum, "2019");
+  const m2 = await call("POST", "/api/voertuig/multivan/momenten", { datum: "2026-12-27", titel: "Kettingen op", bijschrift: "Eerste keer sneeuwkettingen", locatie: "Cauterets", verhaal_id: v.body.id, media: [{ type: "video", ref: "multivan/y.mov", thumb: "multivan/y.jpg" }] });
+  assert.equal((await call("POST", "/api/voertuig/multivan/momenten", { datum: "2019-13-45" })).body.datum, null);
+  await call("POST", "/api/export");
+  const md = fs.readFileSync(path.join(garageDir(), "multivan", "Depot 79 - Multivan.md"), "utf8");
+  assert.match(md, /Levensverhaal/); assert.match(md, /Verhaal: Roadtrip Pyreneeën/); assert.match(md, /Kettingen op/); assert.match(md, /1 video/);
+  assert.ok(!md.includes("multivan/y.mov") && !md.includes("x-foto.jpg"), "geen bestandsverwijzingen in AI-export");
+  await call("DELETE", `/api/voertuig/multivan/verhalen/${v.body.id}`);
+  const ms = (await call("GET", "/api/voertuig/multivan")).body.momenten;
+  assert.equal(ms.find((m) => m.id === m2.body.id).verhaal_id, "");
+});
+
+test("grote upload streamt naar schijf en video speelt met Range (Safari)", async () => {
+  const groot = Buffer.alloc(5 * 1024 * 1024, 7); groot.write("ftypqt", 4);
+  const r = await fetch(`${base}/api/upload?voertuig=multivan&naam=rit.mov`, { method: "POST", headers: { "Tailscale-User-Login": "sven@example.com" }, body: groot });
+  const { ref, grootte } = await r.json(); assert.equal(grootte, groot.length);
+  const h = { "Tailscale-User-Login": "sven@example.com" };
+  const vol = await fetch(`${base}/api/bestand/${encodeURIComponent(ref)}`, { headers: h });
+  assert.equal(vol.headers.get("content-type"), "video/quicktime"); assert.equal(vol.headers.get("accept-ranges"), "bytes"); await vol.arrayBuffer();
+  const deel = await fetch(`${base}/api/bestand/${encodeURIComponent(ref)}`, { headers: { ...h, Range: "bytes=0-1" } });
+  assert.equal(deel.status, 206); assert.equal(deel.headers.get("content-range"), `bytes 0-1/${groot.length}`); assert.equal((await deel.arrayBuffer()).byteLength, 2);
+  const staart = await fetch(`${base}/api/bestand/${encodeURIComponent(ref)}`, { headers: { ...h, Range: "bytes=-10" } });
+  assert.equal(staart.status, 206); assert.equal((await staart.arrayBuffer()).byteLength, 10);
+});

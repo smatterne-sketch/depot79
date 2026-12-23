@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 
-export const COLLECTIES = ["werken", "onderhoud", "documenten", "onderdelen", "storingen", "metingen", "beslissingen"];
+export const COLLECTIES = ["werken", "onderhoud", "documenten", "onderdelen", "storingen", "metingen", "beslissingen", "momenten", "verhalen"];
 
 export function maakOpslag({ vaultDir, garagePad = "Projects/Depot 79/Garage", priveDir, seedDir }) {
   const garage = path.join(vaultDir, garagePad);
@@ -69,6 +69,14 @@ export function maakOpslag({ vaultDir, garagePad = "Projects/Depot 79/Garage", p
     zetFacturen: (l) => schrijf(path.join(prive, "facturen.json"), l),
     eigenaar: () => { try { return fs.readFileSync(path.join(prive, "eigenaar.txt"), "utf8").trim(); } catch { return ""; } },
     zetEigenaar: (l) => fs.writeFileSync(path.join(prive, "eigenaar.txt"), l + "\n", { mode: 0o600 }),
+    nieuwBestandPad(slug, naam) {
+      veiligSlug(slug);
+      const schoon = String(naam || "bestand").normalize("NFKD").replace(/[^\w.\- ]+/g, "").replace(/\s+/g, "_").slice(-80) || "bestand";
+      const ref = `${slug}/${Date.now().toString(36)}-${crypto.randomBytes(3).toString("hex")}-${schoon}`;
+      const f = path.join(prive, "bestanden", ref);
+      fs.mkdirSync(path.dirname(f), { recursive: true });
+      return { ref, f };
+    },
     bewaarBestand(slug, naam, buf) {
       veiligSlug(slug);
       const schoon = String(naam || "bestand").normalize("NFKD").replace(/[^\w.\- ]+/g, "").replace(/\s+/g, "_").slice(-80) || "bestand";
