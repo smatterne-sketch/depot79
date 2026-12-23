@@ -160,3 +160,19 @@ textarea { min-height: 96px; resize: vertical; }
   .verberg-gsm { display: none; }
 }
 @media print { .nav, .kop .terug, .knop { display: none !important; } body { padding: 0; } }
+
+/* Hangar79-scène op het startscherm */
+.h79 { position: relative; margin: -18px -18px 0; height: clamp(230px, 38vw, 420px); overflow: hidden; background: #0c1022; }
+.h79 svg { width: 100%; height: 100%; display: block; }
+.h79::after { content: ""; position: absolute; inset: auto 0 0 0; height: 18px; background: linear-gradient(to bottom, transparent, var(--bg)); pointer-events: none; }
+.h79-neon-a { animation: h79flikker 7s infinite; }
+.h79-neon-b { animation: h79flikker 11s infinite 2.3s; }
+.h79-ster { animation: h79twinkel 4s ease-in-out infinite alternate; }
+.h79-scherm { animation: h79scherm 3s steps(2) infinite; }
+.h79-reflectie { animation: h79flikker 7s infinite; }
+@keyframes h79flikker { 0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; } 20%, 24%, 55% { opacity: .25; } }
+@keyframes h79twinkel { from { opacity: .2; } to { opacity: 1; } }
+@keyframes h79scherm { 50% { opacity: .75; } }
+.garage-na-hangar { position: relative; margin-top: -26px; }
+@media (max-width: 520px) { .h79 { margin: -12px -12px 0; height: 230px; } .garage-na-hangar { margin-top: -14px; } }
+@media (prefers-reduced-motion: reduce) { .h79-neon-a, .h79-neon-b, .h79-ster, .h79-scherm, .h79-reflectie { animation: none; } }

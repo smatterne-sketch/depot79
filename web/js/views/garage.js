@@ -1,5 +1,6 @@
 // Startscherm: de garage met alle voertuigen.
 import { api, e, badge, teller, ICOON, datum, nl } from "../ui.js";
+import { hangarHtml, startHangar } from "../hangar.js";
 
 export async function garageView() {
   const { voertuigen } = await api("/api/garage");
@@ -20,9 +21,9 @@ export async function garageView() {
           `<span class="zacht">Onderhoud: ${st.onderhoud_onbekend} items wachten op laatste uitvoering</span>`}</div>
       </div></a>`;
   }).join("");
-  const html = `
+  const html = `${hangarHtml()}<div class="garage-na-hangar">
     ${open.length ? `<div class="melding rood"><b>Open problemen:</b> ${open.map((s) => `<a href="#/v/${e(s.v.slug)}/storing/${e(s.id)}">${e(s.v.naam)} ${e(s.codes.join("/"))} — ${e(s.titel)}</a>`).join(" · ")}</div>` : ""}
     <div class="garage">${kaarten}</div>
-    <p class="zacht klein" style="margin-top:22px">Depot 79 · data in de vault (<code>Projects/Depot 79/Garage</code>), AI-export zonder VIN, kenteken of factuurgegevens.</p>`;
-  return { titel: "Depot 79", sub: `Garage · ${voertuigen.length} voertuigen`, html };
+    <p class="zacht klein" style="margin-top:22px">Depot 79 · data in de vault (<code>Projects/Depot 79/Garage</code>), AI-export zonder VIN, kenteken of factuurgegevens.</p></div>`;
+  return { titel: "Depot 79", sub: `Garage · ${voertuigen.length} voertuigen`, html, bind: (root) => startHangar(root) };
 }

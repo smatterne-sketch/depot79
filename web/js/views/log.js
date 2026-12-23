@@ -14,30 +14,62 @@ export async function logView(slug, presetId, query) {
   let html, bind;
 
   if (p.status === "actief") {
+    const zet = p.id === "AIR" ? "lucht" : "brandstof";
+    const cmd = ["cd ~/Documents", `curl -sfL --max-time 5 -o t5live.py ${location.origin}/t5live.py`,
+      `python3 t5live.py ${zet} --depot ${location.origin} --voertuig ${slug}${storingId ? ` --storing ${storingId}` : ""}`].join("\n");
+    const snelkoppeling = `shortcuts://run-shortcut?name=${encodeURIComponent("Depot 79 log")}&input=text&text=${encodeURIComponent(cmd)}`;
     html = `${kop}
-    <div class="raster r2" style="margin-top:14px">
-      <section class="kaart"><h3>1 · Car Scanner klaarzetten</h3><p class="zacht klein">Selecteer alleen deze ${p.waarden.length} waarden (max 4–6 houdt de ELM snel):</p>
-        <ul class="lijst">${p.waarden.map((w) => `<li><div class="groei"><b>${e(w.naam)}</b><div class="klein" style="font-family:ui-monospace,monospace">${e(w.carscanner)}</div></div></li>`).join("")}</ul>
-        ${p.extra ? `<p class="klein zacht">${e(p.extra)}</p>` : ""}</section>
-      <section class="kaart"><h3>2 · Vooraf</h3><ul class="lijst">${p.vooraf.map((v, i) => `<li><button class="vinkje" data-vooraf="${i}" aria-label="Afvinken"></button><div class="groei">${e(v)}</div></li>`).join("")}</ul>
-        <h3 style="margin-top:14px">Rij-instructie</h3><p>${e(p.instructie)}</p>
-        <div class="melding rood"><b>Veiligheid:</b> ${e(p.veiligheid)}</div></section>
-    </div>
-    <section class="kaart" style="margin-top:14px"><h3>3 · Rit</h3>
-      <p class="zacht klein">Depot 79 kan de wifi-ELM niet zelf uitlezen vanuit de browser (iOS laat dat niet toe). Car Scanner logt; deze timer helpt de passagier en legt het tijdstip vast. Alternatief: t5live in a-Shell.</p>
+    <section class="kaart" style="margin-top:14px"><h3>1 · Vooraf</h3><div class="raster r2"><ul class="lijst">${p.vooraf.map((v, i) => `<li><button class="vinkje" data-vooraf="${i}" aria-label="Afvinken"></button><div class="groei">${e(v)}</div></li>`).join("")}</ul>
+      <div><h3>Rij-instructie</h3><p>${e(p.instructie)}</p><div class="melding rood"><b>Veiligheid:</b> ${e(p.veiligheid)}</div></div></div></section>
+    <section class="kaart" style="margin-top:14px" data-t5live><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h3 style="margin:0">2 · Loggen met t5live (automatisch)</h3>${badge("actief", "aanbevolen")}</div>
+      <p class="klein">t5live leest de wifi-ELM rechtstreeks uit in a-Shell, zonder Car Scanner, en stuurt de log daarna zelf naar Depot 79. Deze pagina opent de meting zodra ze binnen is.</p>
+      <ol class="stappen"><li>Verbind de iPad met de wifi van de dongle, contact aan, Car Scanner volledig dicht.</li>
+        <li>Tik <b>Start t5live</b>: a-Shell opent en begint te loggen. Stoppen = Enter (of motor 15 s uit).</li>
+        <li>Zet de wifi terug naar thuis/4G (Tailscale aan): t5live verstuurt de log, Depot 79 toont grafiek en afwijkingen.</li></ol>
+      <div class="knoppen" style="margin-top:10px"><a class="knop primair" href="${e(snelkoppeling)}" data-startt5 style="min-height:60px;font-size:1.1rem">▶ Start t5live (${e(zet)})</a><button class="knop" data-kopieer>Commando kopiëren</button></div>
+      <p class="klein" data-wacht hidden><b>Wacht op de log van t5live…</b> <span class="zacht">(deze pagina mag open blijven)</span></p>
+      ${p.id === "AIR" ? `<p class="klein zacht">t5live leest de druk NA de intercooler, gevraagde turbodruk en luchtmassa. Druk VÓÓR de intercooler (nodig voor regel A1) kan alleen Car Scanner (VAG-waarde).</p>` : ""}
+      <details style="margin-top:8px"><summary class="klein vet">Eenmalig instellen op de iPad (5 min)</summary><ol class="klein">
+        <li>Installeer <b>a-Shell</b> (App Store) en zet bij Instellingen › Privacy › Lokaal netwerk › a-Shell <b>aan</b>.</li>
+        <li>Open <b>Opdrachten</b> › nieuwe opdracht › naam <b>Depot 79 log</b>.</li>
+        <li>Voeg de a-Shell-actie <b>Execute Command</b> toe, kies modus <b>In App</b>, en zet als commando de variabele <b>Invoer opdracht</b> (Shortcut Input).</li>
+        <li>Klaar. De knop hierboven stuurt het juiste commando mee (download nieuwste t5live als er internet is, en start het loggen).</li></ol>
+        <pre class="klein" style="white-space:pre-wrap;background:var(--kaart2);padding:10px;border-radius:10px">${e(cmd)}</pre></details></section>
+    <details class="kaart" style="margin-top:14px"><summary class="vet">Alternatief: Car Scanner + CSV-import</summary>
+      <p class="zacht klein" style="margin-top:10px">Selecteer in Car Scanner alleen deze ${p.waarden.length} waarden (max 4–6 houdt de ELM snel):</p>
+      <ul class="lijst">${p.waarden.map((w) => `<li><div class="groei"><b>${e(w.naam)}</b><div class="klein" style="font-family:ui-monospace,monospace">${e(w.carscanner)}</div></div></li>`).join("")}</ul>
+      ${p.extra ? `<p class="klein zacht">${e(p.extra)}</p>` : ""}
+      <h3>Rit</h3><p class="zacht klein">Timer voor de passagier; legt het tijdstip vast in de omstandigheden.</p>
       <div class="timer" data-timer>0:00</div>
-      <div class="knoppen" style="justify-content:center"><button class="knop primair" data-start style="min-width:200px;min-height:64px;font-size:1.2rem">Start rit</button></div></section>
-    <section class="kaart" style="margin-top:14px"><h3>4 · CSV importeren</h3>
-      <p class="zacht klein">Car Scanner → log → Delen/Exporteren als CSV → kies hier het bestand (Bestanden-app). Werkt ook achteraf of op de laptop.</p>
+      <div class="knoppen" style="justify-content:center"><button class="knop primair" data-start style="min-width:200px;min-height:64px;font-size:1.2rem">Start rit</button></div>
+      <h3 style="margin-top:14px">CSV importeren</h3>
+      <p class="zacht klein">Car Scanner → log → Delen/Exporteren als CSV → kies hier het bestand. Ook een t5live-CSV uit de Bestanden-app werkt.</p>
       <form data-import>
         <div class="veld"><label for="csv">CSV-bestand</label><input id="csv" type="file" name="csv" accept=".csv,text/csv,text/plain,text/comma-separated-values"></div>
         <div class="rij2"><div class="veld"><label for="dt">Datum</label><input id="dt" type="date" name="datum" value="${vandaag()}"></div>
           <div class="veld"><label for="st">Koppelen aan dossier</label><select id="st" name="storing">${opties.map(([k, l]) => `<option value="${e(k)}" ${k === storingId ? "selected" : ""}>${e(l)}</option>`).join("")}</select></div></div>
         <div class="veld"><label for="om">Omstandigheden</label><textarea id="om" name="omstandigheden" placeholder="bv. warme motor 88 °C, Tiptronic 3e, 2× optrekken 1.500–4.000 tpm, droog, 6 °C"></textarea></div>
         <button class="knop primair" style="min-width:220px">Importeren en analyseren</button>
-      </form></section>`;
+      </form></details>`;
     bind = (root) => {
       root.querySelectorAll("[data-vooraf]").forEach((b) => b.onclick = () => { b.classList.toggle("aan"); b.textContent = b.classList.contains("aan") ? "✓" : ""; });
+      // t5live: wachten tot de log binnenkomt en dan de meting openen
+      const gekend = new Set(d.metingen.map((m) => m.id));
+      let poll = null;
+      const wacht = () => {
+        root.querySelector("[data-wacht]").hidden = false;
+        clearInterval(poll);
+        poll = setInterval(async () => {
+          if (!document.body.contains(root.querySelector("[data-t5live]"))) return clearInterval(poll);
+          try {
+            const n = await api(`/api/voertuig/${encodeURIComponent(slug)}`);
+            const nieuw = n.metingen.find((m) => !gekend.has(m.id) && m.soort === "csv");
+            if (nieuw) { clearInterval(poll); toast("Log van t5live ontvangen"); location.hash = `#/v/${slug}/meting/${nieuw.id}`; }
+          } catch { /* nog geen verbinding: blijven wachten */ }
+        }, 5000);
+      };
+      root.querySelector("[data-startt5]").addEventListener("click", wacht);
+      root.querySelector("[data-kopieer]").onclick = async () => { try { await navigator.clipboard.writeText(cmd.split("\n").at(-1)); toast("Gekopieerd: plak in a-Shell"); wacht(); } catch { toast("Kopiëren lukt hier niet", true); } };
       let start = null, iv = null;
       const knop = root.querySelector("[data-start]"), tim = root.querySelector("[data-timer]"), om = root.querySelector("[name=omstandigheden]");
       knop.onclick = () => {

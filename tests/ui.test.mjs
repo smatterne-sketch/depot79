@@ -108,7 +108,18 @@ try {
   // 8. Log FUEL: instructie → rit → CSV-import → grafiek → afwijkingen → conclusie
   const csvF = path.join(tmp, "carscanner-fuel.csv"); fs.writeFileSync(csvF, demoCsv(true, 3));
   await ga(p, "/v/multivan/log/FUEL"); t = await tekst(p);
-  for (const m of ["[ECM] Fuel pressure (high) actual", "Tiptronic", "NIET herhaald vol gas", "Start rit"]) assert.ok(t.includes(m), m);
+  for (const m of ["Start t5live", "Tiptronic", "NIET herhaald vol gas", "Eenmalig instellen"]) assert.ok(t.includes(m), m);
+  const href = await p.$eval("[data-startt5]", (a) => a.getAttribute("href"));
+  assert.ok(href.startsWith("shortcuts://run-shortcut?name=Depot%2079%20log") && decodeURIComponent(href).includes("t5live.py brandstof --depot " + BASE) && decodeURIComponent(href).includes("--storing st-p0088"), href);
+  assert.equal((await fetch(BASE + "/t5live.py", { headers: { "Tailscale-User-Login": "sven@example.com" } })).status, 200);
+  // t5live-flow: knop indrukken (shortcuts-link onderscheppen), log komt binnen via de API -> pagina opent de meting zelf
+  await p.$eval("[data-startt5]", (a) => { a.addEventListener("click", (ev) => ev.preventDefault()); a.click(); });
+  await fetch(`${BASE}/api/voertuig/multivan/meting-csv`, { method: "POST", headers: { "Content-Type": "application/json", "Tailscale-User-Login": "sven@example.com" },
+    body: JSON.stringify({ preset: "FUEL", naam: "live_brandstof.csv", tekst: demoCsv(true, 5), bron: "t5live 0.9", storing_id: "st-p0088" }) });
+  await p.waitForFunction(() => location.hash.includes("/meting/"), { timeout: 12000 });
+  ok("t5live: knop start Opdrachten/a-Shell met juist commando, binnenkomende log opent automatisch");
+  await ga(p, "/v/multivan/log/FUEL"); await p.$eval("details.kaart", (d) => { d.open = true; });
+  t = await tekst(p); for (const m of ["[ECM] Fuel pressure (high) actual", "Start rit"]) assert.ok(t.includes(m), m);
   await klik(p, "[data-start]"); await new Promise((r) => setTimeout(r, 1200)); await klik(p, "[data-start]");
   assert.match(await p.$eval("[name=omstandigheden]", (x) => x.value), /Rit gestart/);
   await shot(p, "07-log-fuel-instructie-ipad");
@@ -131,7 +142,7 @@ try {
     rij.push(`${s.toFixed(2)};"Engine RPM";${rpm};"rpm"`, `${s.toFixed(2)};"Absolute pedal position D";${uit ? 0 : 85};"%"`, `${s.toFixed(2)};"[ECM] Boost pressure commanded";${g};"hPa"`,
       `${s.toFixed(2)};"[ECM] Boost pressure: air cooler inlet pressure, raw value";${v};"hPa"`, `${s.toFixed(2)};"Intake manifold absolute pressure";${Math.min(n, 2550)};"hPa"`, `${s.toFixed(2)};"[ECM] Air mass at air mass meter 1";${uit ? 0 : 40 + s * 2};"g/sec"`); }
   const airF = path.join(tmp, "carscanner-air.csv"); fs.writeFileSync(airF, rij.join("\n"));
-  await ga(p, "/v/multivan/log/AIR"); await (await p.$("input[type=file][name=csv]")).uploadFile(airF); await p.$eval("[data-import]", (f) => f.requestSubmit());
+  await ga(p, "/v/multivan/log/AIR"); await p.$eval("details.kaart", (d) => { d.open = true; }); await (await p.$("input[type=file][name=csv]")).uploadFile(airF); await p.$eval("[data-import]", (f) => f.requestSubmit());
   await p.waitForFunction(() => location.hash.includes("/meting/") && document.querySelector("canvas.grafiek"), { timeout: 15000 }); await new Promise((r) => setTimeout(r, 400));
   t = await tekst(p); assert.ok(t.includes("A1") && t.includes("Drukval over de intercooler") && t.includes("sensorcheck motor uit in orde"), t.slice(0, 600));
   await shot(p, "09-meting-air-ipad"); ok("Log AIR: sensorcheck motor uit + drukval vóór/na intercooler gedetecteerd en getekend");
