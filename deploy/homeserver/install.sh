@@ -20,15 +20,24 @@ KEY="$BASE/ssh/vault_key"
 if [ ! -f "$KEY" ]; then sudo -u "$OWNER" ssh-keygen -t ed25519 -N "" -C "depot79@homeserver" -f "$KEY" >/dev/null; fi
 if [ ! -d "$BASE/vault/.git" ]; then
   export GIT_SSH_COMMAND="ssh -i $KEY -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
-  if sudo -u "$OWNER" -E git clone -q git@github.com:smatterne-sketch/obsidian-vault.git "$BASE/vault" 2>/dev/null; then
+  rm -rf "$BASE/vault.nieuw"
+  if sudo -u "$OWNER" --preserve-env=GIT_SSH_COMMAND git clone -q git@github.com:smatterne-sketch/obsidian-vault.git "$BASE/vault.nieuw"; then
+    # data die de app al schreef (zonder clone) meenemen; app-data wint
+    if [ -d "$BASE/vault/Projects/Depot 79/Garage" ]; then
+      install -d "$BASE/vault.nieuw/Projects/Depot 79/Garage"
+      cp -a "$BASE/vault/Projects/Depot 79/Garage/." "$BASE/vault.nieuw/Projects/Depot 79/Garage/"
+    fi
+    [ -d "$BASE/vault" ] && mv "$BASE/vault" "$BASE/vault.oud-$(date +%Y%m%d%H%M%S)"
+    mv "$BASE/vault.nieuw" "$BASE/vault"
     echo "Vault gekloond naar $BASE/vault"
   else
+    rm -rf "$BASE/vault.nieuw"
     install -d -o "$OWNER" -g "$OWNER" "$BASE/vault"
     echo
-    echo "!! Vault nog niet gekloond: voeg deze deploy key toe aan GitHub-repo obsidian-vault"
+    echo "!! Vault nog niet gekloond (fout hierboven). Voeg deze deploy key toe aan GitHub-repo obsidian-vault"
     echo "   (Settings > Deploy keys > Add, 'Allow write access' AAN), en draai install.sh opnieuw:"
     cat "$KEY.pub"
-    echo "   De app werkt intussen al; data komt in $BASE/vault en wordt gesynchroniseerd zodra de clone er is."
+    echo "   De app werkt intussen al; data komt in $BASE/vault en gaat mee zodra de clone er is."
   fi
 fi
 # Container draait als uid 1000 en moet in de Garage-map kunnen schrijven
