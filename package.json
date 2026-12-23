@@ -1,0 +1,14 @@
+{
+  "name": "depot79",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Depot 79 — mobility app met garage voor al Svens voertuigen",
+  "scripts": {
+    "start": "node server/server.mjs",
+    "dev": "DEPOT79_TOEGANG=open DEPOT79_VAULT=.data/vault DEPOT79_PRIVE=.data/prive PORT=8079 node server/server.mjs",
+    "test": "node --test tests/server.test.mjs",
+    "test:ui": "node tests/ui.test.mjs",
+    "seed": "node seed/maak-seed.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

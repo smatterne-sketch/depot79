@@ -1,0 +1,999 @@
+{
+  "voertuig": {
+    "slug": "multivan",
+    "naam": "Multivan",
+    "volledige_naam": "VW Multivan T5 Highline",
+    "type": "auto",
+    "icoon": "bus",
+    "kleur": "#2f6fde",
+    "merk": "Volkswagen",
+    "model": "Multivan T5 (GP)",
+    "uitvoering": "Highline",
+    "bouwjaar": 2014,
+    "brandstof": "diesel",
+    "teller": {
+      "eenheid": "km",
+      "waarde": 206000,
+      "exact": false,
+      "weergave": "206.xxx",
+      "datum": "2026-12-23"
+    },
+    "rol": "Gezinsbus voor 6 en trekwagen voor de boot. Tweedehands gekocht in februari 2025.",
+    "aangekocht": "2025-02",
+    "specs": [
+      {
+        "label": "Motor",
+        "waarde": "CFCA 2.0 BiTDI (EA189), Bosch EDC17",
+        "zeker": true
+      },
+      {
+        "label": "Vermogen",
+        "waarde": "180 pk / 400 Nm",
+        "zeker": true
+      },
+      {
+        "label": "Emissie",
+        "waarde": "Euro 5, met roetfilter",
+        "zeker": true
+      },
+      {
+        "label": "Versnellingsbak",
+        "waarde": "7-traps DSG DQ500",
+        "zeker": true
+      },
+      {
+        "label": "Aandrijving",
+        "waarde": "4Motion (Haldex) met sperdifferentieel achteras",
+        "zeker": true
+      },
+      {
+        "label": "Brandstofsysteem",
+        "waarde": "Common rail, hogedrukpomp met doseerklep N290, railklep N276",
+        "zeker": true
+      }
+    ],
+    "uitrusting": [
+      {
+        "naam": "Alpine iLX-F115D",
+        "notitie": "Navigatie/multimedia-unit",
+        "zeker": true
+      },
+      {
+        "naam": "17-inch roofmount tv",
+        "notitie": "Merk Xtronic, te bevestigen",
+        "zeker": false
+      },
+      {
+        "naam": "Dakrails",
+        "notitie": "Bijgeplaatst voor bagage",
+        "zeker": true
+      },
+      {
+        "naam": "Trekhaak",
+        "notitie": "Trekt de MasterCraft; te bevestigen: max. trekgewicht",
+        "zeker": false
+      }
+    ],
+    "kernwaarde": null,
+    "presets": [
+      "FUEL",
+      "AIR",
+      "DSG",
+      "ELECTRICAL",
+      "4MOTION",
+      "DPF"
+    ],
+    "aandacht": [
+      "Accu: 11,98 V gemeten bij contact aan (december 2026) = laag, eerst opladen voor verdere metingen."
+    ],
+    "notities": "Sven heeft nog geen enkele vakantie met de Multivan kunnen doen; telkens was er iets defect."
+  },
+  "onderdelen": [
+    {
+      "id": "od-n290",
+      "naam": "Doseerklep N290 (op hogedrukpomp)",
+      "systeem": "brandstof",
+      "oem": "VW verkoopt klep niet apart (pomp 03L 130 755 …)",
+      "bosch": "0 928 400 706",
+      "vervang": [
+        "0 928 400 768",
+        "1 462 C00 987 (servicevariant)"
+      ],
+      "bron": "Afgelezen op eigen klep (30809 7018 = productie/batchcode); vervangnummers volgens verkopers",
+      "zekerheid": "bevestigd",
+      "notities": "Geen officiële bron die de klep aan motorcode CFCA koppelt; het nummer op de eigen klep is de zekerheid. Spoel 3,1 Ω gemeten (normaal ±2,5–3,5 Ω)."
+    },
+    {
+      "id": "od-hdpomp",
+      "naam": "Hogedrukpomp",
+      "systeem": "brandstof",
+      "oem": "03L 130 755 … (volledig nummer aanvullen)",
+      "bosch": "0 445 010 … (aanvullen)",
+      "vervang": [],
+      "bron": "Diagnosechat 22/12/2026",
+      "zekerheid": "onzeker",
+      "notities": ""
+    },
+    {
+      "id": "od-n276",
+      "naam": "Drukregelklep rail N276 + raildruksensor",
+      "systeem": "brandstof",
+      "oem": "",
+      "bosch": "aanvullen (dure Bosch, recent vervangen)",
+      "vervang": [],
+      "bron": "Sven",
+      "zekerheid": "waarschijnlijk",
+      "notities": "Mogelijke variant- of inleerkwestie: zie hypothese 3 bij P0088."
+    },
+    {
+      "id": "od-egr",
+      "naam": "EGR-module",
+      "systeem": "uitlaat",
+      "oem": "D-revisie (nummer aanvullen)",
+      "bosch": "",
+      "vervang": [],
+      "bron": "Sven",
+      "zekerheid": "bevestigd",
+      "notities": ""
+    },
+    {
+      "id": "od-n75",
+      "naam": "Onderdrukklep N75 (turbo-aansturing)",
+      "systeem": "lucht",
+      "oem": "",
+      "bosch": "",
+      "vervang": [],
+      "bron": "Sven",
+      "zekerheid": "waarschijnlijk",
+      "notities": "Vacuümslangen N75/tweede klep: verwisseld? (P0299-zoekvolgorde)"
+    },
+    {
+      "id": "od-mafs",
+      "naam": "Luchtmassameter",
+      "systeem": "lucht",
+      "oem": "",
+      "bosch": "",
+      "vervang": [],
+      "bron": "Sven",
+      "zekerheid": "waarschijnlijk",
+      "notities": ""
+    }
+  ],
+  "werken": [
+    {
+      "id": "w-001",
+      "datum": null,
+      "periode": "laatste 2 jaar (datum aanvullen)",
+      "km": null,
+      "type": "vervanging",
+      "titel": "EGR-module vervangen (nu D-revisie)",
+      "beschrijving": "",
+      "onderdelen": [
+        "od-egr"
+      ],
+      "uitvoerder": "",
+      "resultaat": "",
+      "volgende_actie": "",
+      "factuur_ids": [],
+      "systeem": "uitlaat"
+    },
+    {
+      "id": "w-002",
+      "datum": null,
+      "periode": "laatste 2 jaar (datum aanvullen)",
+      "km": null,
+      "type": "vervanging",
+      "titel": "Roetfilter (DPF) vervangen",
+      "beschrijving": "",
+      "onderdelen": [],
+      "uitvoerder": "",
+      "resultaat": "",
+      "volgende_actie": "",
+      "factuur_ids": [],
+      "systeem": "uitlaat"
+    },
+    {
+      "id": "w-003",
+      "datum": null,
+      "periode": "laatste 2 jaar (datum aanvullen)",
+      "km": null,
+      "type": "vervanging",
+      "titel": "Turbo vervangen (tweedehands) en intercooler",
+      "beschrijving": "",
+      "onderdelen": [],
+      "uitvoerder": "",
+      "resultaat": "",
+      "volgende_actie": "",
+      "factuur_ids": [],
+      "systeem": "lucht"
+    },
+    {
+      "id": "w-004",
+      "datum": null,
+      "periode": "laatste 2 jaar (datum aanvullen)",
+      "km": null,
+      "type": "vervanging",
+      "titel": "Drukleiding intercooler → inlaatspruitstuk vervangen",
+      "beschrijving": "",
+      "onderdelen": [],
+      "uitvoerder": "",
+      "resultaat": "",
+      "volgende_actie": "",
+      "factuur_ids": [],
+      "systeem": "lucht"
+    },
+    {
+      "id": "w-005",
+      "datum": null,
+      "periode": "laatste 2 jaar (datum aanvullen)",
+      "km": null,
+      "type": "vervanging",
+      "titel": "4 verstuivers vervangen",
+      "beschrijving": "",
+      "onderdelen": [],
+      "uitvoerder": "",
+      "resultaat": "Correctiecodes per verstuiver in ECU: gecodeerd? (te controleren)",
+      "volgende_actie": "",
+      "factuur_ids": [],
+      "systeem": "brandstof"
+    },
+    {
+      "id": "w-006",
+      "datum": null,
+      "periode": "laatste 2 jaar (datum aanvullen)",
+      "km": null,
+      "type": "vervanging",
+      "titel": "Luchtmassameter vervangen",
+      "beschrijving": "",
+      "onderdelen": [
+        "od-mafs"
+      ],
+      "uitvoerder": "",
+      "resultaat": "",
+      "volgende_actie": "",
+      "factuur_ids": [],
+      "systeem": "lucht"
+    },
+    {
+      "id": "w-007",
+      "datum": null,
+      "periode": "laatste 2 jaar (datum aanvullen)",
+      "km": null,
+      "type": "vervanging",
+      "titel": "Onderdrukklepjes N75 en turbo-aansturing vervangen",
+      "beschrijving": "",
+      "onderdelen": [
+        "od-n75"
+      ],
+      "uitvoerder": "",
+      "resultaat": "",
+      "volgende_actie": "",
+      "factuur_ids": [],
+      "systeem": "lucht"
+    },
+    {
+      "id": "w-008",
+      "datum": null,
+      "periode": "laatste 2 jaar (datum aanvullen)",
+      "km": null,
+      "type": "vervanging",
+      "titel": "Druksensor en drukregelklep common rail vervangen (Bosch)",
+      "beschrijving": "",
+      "onderdelen": [
+        "od-n276"
+      ],
+      "uitvoerder": "",
+      "resultaat": "",
+      "volgende_actie": "",
+      "factuur_ids": [],
+      "systeem": "brandstof"
+    },
+    {
+      "id": "w-009",
+      "datum": null,
+      "periode": "laatste 2 jaar (datum aanvullen)",
+      "km": null,
+      "type": "reparatie",
+      "titel": "Motor: compleet draaiend gedeelte met AMC-cilinderkop",
+      "beschrijving": "",
+      "onderdelen": [],
+      "uitvoerder": "",
+      "resultaat": "",
+      "volgende_actie": "",
+      "factuur_ids": [],
+      "systeem": "motor"
+    },
+    {
+      "id": "w-010",
+      "datum": null,
+      "periode": "laatste 2 jaar (datum aanvullen)",
+      "km": null,
+      "type": "vervanging",
+      "titel": "Tandwielaangedreven oliepomp",
+      "beschrijving": "",
+      "onderdelen": [],
+      "uitvoerder": "",
+      "resultaat": "",
+      "volgende_actie": "",
+      "factuur_ids": [],
+      "systeem": "motor"
+    },
+    {
+      "id": "w-011",
+      "datum": null,
+      "periode": "laatste 2 jaar (datum aanvullen)",
+      "km": null,
+      "type": "onderhoud",
+      "titel": "Distributie vervangen",
+      "beschrijving": "",
+      "onderdelen": [],
+      "uitvoerder": "",
+      "resultaat": "",
+      "volgende_actie": "",
+      "factuur_ids": [],
+      "systeem": "motor"
+    },
+    {
+      "id": "w-012",
+      "datum": null,
+      "periode": "laatste 2 jaar (datum aanvullen)",
+      "km": null,
+      "type": "onderhoud",
+      "titel": "Waterpomp vervangen",
+      "beschrijving": "",
+      "onderdelen": [],
+      "uitvoerder": "",
+      "resultaat": "",
+      "volgende_actie": "",
+      "factuur_ids": [],
+      "systeem": "koeling"
+    },
+    {
+      "id": "w-013",
+      "datum": null,
+      "periode": "laatste 2 jaar (datum aanvullen)",
+      "km": null,
+      "type": "onderhoud",
+      "titel": "Filters vervangen (incl. brandstoffilter)",
+      "beschrijving": "",
+      "onderdelen": [],
+      "uitvoerder": "",
+      "resultaat": "",
+      "volgende_actie": "",
+      "factuur_ids": [],
+      "systeem": "onderhoud"
+    },
+    {
+      "id": "w-014",
+      "datum": null,
+      "periode": "laatste 2 jaar (datum aanvullen)",
+      "km": null,
+      "type": "vervanging",
+      "titel": "Onderste driehoekdraagarmen vooraan vervangen",
+      "beschrijving": "",
+      "onderdelen": [],
+      "uitvoerder": "",
+      "resultaat": "",
+      "volgende_actie": "",
+      "factuur_ids": [],
+      "systeem": "onderstel"
+    },
+    {
+      "id": "w-015",
+      "datum": null,
+      "periode": "laatste 2 jaar (datum aanvullen)",
+      "km": null,
+      "type": "vervanging",
+      "titel": "Remschijven en -blokken achteraan vervangen",
+      "beschrijving": "",
+      "onderdelen": [],
+      "uitvoerder": "",
+      "resultaat": "",
+      "volgende_actie": "",
+      "factuur_ids": [],
+      "systeem": "remmen"
+    },
+    {
+      "id": "w-016",
+      "datum": null,
+      "periode": "laatste 2 jaar (datum aanvullen)",
+      "km": null,
+      "type": "aanpassing",
+      "titel": "Alpine iLX-F115D geplaatst",
+      "beschrijving": "",
+      "onderdelen": [],
+      "uitvoerder": "",
+      "resultaat": "",
+      "volgende_actie": "",
+      "factuur_ids": [],
+      "systeem": "elektrisch"
+    },
+    {
+      "id": "w-017",
+      "datum": null,
+      "periode": "laatste 2 jaar (datum aanvullen)",
+      "km": null,
+      "type": "aanpassing",
+      "titel": "17-inch roofmount tv geplaatst",
+      "beschrijving": "",
+      "onderdelen": [],
+      "uitvoerder": "",
+      "resultaat": "",
+      "volgende_actie": "",
+      "factuur_ids": [],
+      "systeem": "elektrisch"
+    },
+    {
+      "id": "w-018",
+      "datum": null,
+      "periode": "laatste 2 jaar (datum aanvullen)",
+      "km": null,
+      "type": "aanpassing",
+      "titel": "Dakrails bijgeplaatst",
+      "beschrijving": "",
+      "onderdelen": [],
+      "uitvoerder": "",
+      "resultaat": "",
+      "volgende_actie": "",
+      "factuur_ids": [],
+      "systeem": "carrosserie"
+    },
+    {
+      "id": "w-019",
+      "datum": "2026-12-22",
+      "periode": "",
+      "km": null,
+      "type": "controle",
+      "titel": "Diagnose P0088/P0299 met ELM + Car Scanner",
+      "beschrijving": "Raildruk volgt tot ±1.600 bar en schiet dan door: gevraagd 1.650 / werkelijk 1.969 bar. Doseerklep geen metaal, spoel 3,1 Ω.",
+      "onderdelen": [
+        "od-n290"
+      ],
+      "uitvoerder": "Sven",
+      "resultaat": "Doseerklep N290 besteld (Winparts)",
+      "volgende_actie": "Klep monteren + testrit met Log FUEL en Log AIR",
+      "factuur_ids": [],
+      "systeem": "brandstof"
+    }
+  ],
+  "onderhoud": [
+    {
+      "id": "oh-020",
+      "naam": "Motorolie + filter",
+      "systeem": "motor",
+      "interval_km": 15000,
+      "interval_maanden": 12,
+      "interval_uren": null,
+      "laatste_datum": null,
+      "laatste_km": null,
+      "laatste_uren": null,
+      "vaste_datum": null,
+      "bron": "Gangbare waarde, nog te bevestigen met officiële bron",
+      "bron_status": "te bevestigen",
+      "praktijkadvies": "LongLife-schema 30.000 km/24 mnd; vast schema 15.000/12 is veiliger voor deze motor.",
+      "waarschuw_km": 2000,
+      "waarschuw_dagen": 30,
+      "actief": true,
+      "notities": ""
+    },
+    {
+      "id": "oh-021",
+      "naam": "Brandstoffilter",
+      "systeem": "brandstof",
+      "interval_km": 60000,
+      "interval_maanden": 24,
+      "interval_uren": null,
+      "laatste_datum": null,
+      "laatste_km": null,
+      "laatste_uren": null,
+      "vaste_datum": null,
+      "bron": "Gangbare waarde, nog te bevestigen met officiële bron",
+      "bron_status": "te bevestigen",
+      "praktijkadvies": "",
+      "waarschuw_km": 2000,
+      "waarschuw_dagen": 30,
+      "actief": true,
+      "notities": "Vervangen bij 'filters' (laatste 2 jaar): datum aanvullen."
+    },
+    {
+      "id": "oh-022",
+      "naam": "Luchtfilter",
+      "systeem": "lucht",
+      "interval_km": 60000,
+      "interval_maanden": 48,
+      "interval_uren": null,
+      "laatste_datum": null,
+      "laatste_km": null,
+      "laatste_uren": null,
+      "vaste_datum": null,
+      "bron": "Gangbare waarde, nog te bevestigen met officiële bron",
+      "bron_status": "te bevestigen",
+      "praktijkadvies": "",
+      "waarschuw_km": 2000,
+      "waarschuw_dagen": 30,
+      "actief": true,
+      "notities": ""
+    },
+    {
+      "id": "oh-023",
+      "naam": "DSG-olie + filter (DQ500)",
+      "systeem": "dsg",
+      "interval_km": 60000,
+      "interval_maanden": null,
+      "interval_uren": null,
+      "laatste_datum": null,
+      "laatste_km": null,
+      "laatste_uren": null,
+      "vaste_datum": null,
+      "bron": "Gangbare waarde, nog te bevestigen met officiële bron",
+      "bron_status": "te bevestigen",
+      "praktijkadvies": "",
+      "waarschuw_km": 2000,
+      "waarschuw_dagen": 30,
+      "actief": true,
+      "notities": ""
+    },
+    {
+      "id": "oh-024",
+      "naam": "Haldex-olie + filter",
+      "systeem": "4motion",
+      "interval_km": 60000,
+      "interval_maanden": 36,
+      "interval_uren": null,
+      "laatste_datum": null,
+      "laatste_km": null,
+      "laatste_uren": null,
+      "vaste_datum": null,
+      "bron": "Gangbare waarde, nog te bevestigen met officiële bron",
+      "bron_status": "te bevestigen",
+      "praktijkadvies": "",
+      "waarschuw_km": 2000,
+      "waarschuw_dagen": 30,
+      "actief": true,
+      "notities": ""
+    },
+    {
+      "id": "oh-025",
+      "naam": "Remvloeistof",
+      "systeem": "remmen",
+      "interval_km": null,
+      "interval_maanden": 24,
+      "interval_uren": null,
+      "laatste_datum": null,
+      "laatste_km": null,
+      "laatste_uren": null,
+      "vaste_datum": null,
+      "bron": "Gangbare waarde, nog te bevestigen met officiële bron",
+      "bron_status": "te bevestigen",
+      "praktijkadvies": "",
+      "waarschuw_km": 2000,
+      "waarschuw_dagen": 30,
+      "actief": true,
+      "notities": ""
+    },
+    {
+      "id": "oh-026",
+      "naam": "Koelvloeistof",
+      "systeem": "koeling",
+      "interval_km": null,
+      "interval_maanden": 60,
+      "interval_uren": null,
+      "laatste_datum": null,
+      "laatste_km": null,
+      "laatste_uren": null,
+      "vaste_datum": null,
+      "bron": "Gangbare waarde, nog te bevestigen met officiële bron",
+      "bron_status": "te bevestigen",
+      "praktijkadvies": "Fabriek: in principe levenslang; praktijk: verversen om de ±5 jaar.",
+      "waarschuw_km": 2000,
+      "waarschuw_dagen": 30,
+      "actief": true,
+      "notities": ""
+    },
+    {
+      "id": "oh-027",
+      "naam": "Distributieriem + waterpomp",
+      "systeem": "motor",
+      "interval_km": 210000,
+      "interval_maanden": 60,
+      "interval_uren": null,
+      "laatste_datum": null,
+      "laatste_km": null,
+      "laatste_uren": null,
+      "vaste_datum": null,
+      "bron": "Gangbare waarde, nog te bevestigen met officiële bron",
+      "bron_status": "te bevestigen",
+      "praktijkadvies": "Praktijk: 120.000–150.000 km of 5 jaar. Recent vervangen: datum/km aanvullen.",
+      "waarschuw_km": 2000,
+      "waarschuw_dagen": 30,
+      "actief": true,
+      "notities": ""
+    },
+    {
+      "id": "oh-028",
+      "naam": "Multiriem",
+      "systeem": "motor",
+      "interval_km": 120000,
+      "interval_maanden": null,
+      "interval_uren": null,
+      "laatste_datum": null,
+      "laatste_km": null,
+      "laatste_uren": null,
+      "vaste_datum": null,
+      "bron": "Gangbare waarde, nog te bevestigen met officiële bron",
+      "bron_status": "te bevestigen",
+      "praktijkadvies": "",
+      "waarschuw_km": 2000,
+      "waarschuw_dagen": 30,
+      "actief": true,
+      "notities": ""
+    },
+    {
+      "id": "oh-029",
+      "naam": "Banden (controle diepte/ouderdom, winteruitrusting)",
+      "systeem": "onderstel",
+      "interval_km": null,
+      "interval_maanden": 6,
+      "interval_uren": null,
+      "laatste_datum": null,
+      "laatste_km": null,
+      "laatste_uren": null,
+      "vaste_datum": null,
+      "bron": "Gangbare waarde, nog te bevestigen met officiële bron",
+      "bron_status": "te bevestigen",
+      "praktijkadvies": "Frankrijk loi Montagne: 3PMSF of kettingen/sokken aan boord.",
+      "waarschuw_km": 2000,
+      "waarschuw_dagen": 30,
+      "actief": true,
+      "notities": ""
+    },
+    {
+      "id": "oh-030",
+      "naam": "Technische keuring",
+      "systeem": "keuring",
+      "interval_km": null,
+      "interval_maanden": 12,
+      "interval_uren": null,
+      "laatste_datum": null,
+      "laatste_km": null,
+      "laatste_uren": null,
+      "vaste_datum": null,
+      "bron": "Belgische keuring: jaarlijks voor wagens ouder dan 4 jaar (datum van keuringsbewijs overnemen)",
+      "bron_status": "te bevestigen",
+      "praktijkadvies": "",
+      "waarschuw_km": 2000,
+      "waarschuw_dagen": 30,
+      "actief": true,
+      "notities": ""
+    },
+    {
+      "id": "oh-031",
+      "naam": "Airco-onderhoud",
+      "systeem": "comfort",
+      "interval_km": null,
+      "interval_maanden": 24,
+      "interval_uren": null,
+      "laatste_datum": null,
+      "laatste_km": null,
+      "laatste_uren": null,
+      "vaste_datum": null,
+      "bron": "Gangbare waarde, nog te bevestigen met officiële bron",
+      "bron_status": "te bevestigen",
+      "praktijkadvies": "",
+      "waarschuw_km": 2000,
+      "waarschuw_dagen": 30,
+      "actief": true,
+      "notities": ""
+    }
+  ],
+  "documenten": [
+    {
+      "id": "d-032",
+      "titel": "Aankoopdocumenten (februari 2025)",
+      "type": "aankoop",
+      "datum": "2025-02-01",
+      "status": "nog_te_digitaliseren",
+      "bestand": null,
+      "locatie": "",
+      "notities": ""
+    },
+    {
+      "id": "d-033",
+      "titel": "Inschrijvingsbewijs",
+      "type": "officieel",
+      "datum": null,
+      "status": "papier",
+      "bestand": null,
+      "locatie": "",
+      "notities": "Bevat VIN/kenteken: blijft privé, nooit in AI-export."
+    },
+    {
+      "id": "d-034",
+      "titel": "Keuringsbewijs",
+      "type": "keuring",
+      "datum": null,
+      "status": "nog_te_digitaliseren",
+      "bestand": null,
+      "locatie": "",
+      "notities": ""
+    },
+    {
+      "id": "d-035",
+      "titel": "Verzekeringsattest",
+      "type": "verzekering",
+      "datum": null,
+      "status": "nog_te_digitaliseren",
+      "bestand": null,
+      "locatie": "",
+      "notities": ""
+    },
+    {
+      "id": "d-036",
+      "titel": "Facturen werken laatste 2 jaar",
+      "type": "factuur",
+      "datum": null,
+      "status": "nog_te_digitaliseren",
+      "bestand": null,
+      "locatie": "",
+      "notities": "Later per factuur toevoegen; één factuur kan meerdere werken dekken."
+    },
+    {
+      "id": "d-037",
+      "titel": "Instructieboekje / onderhoudsboekje",
+      "type": "handleiding",
+      "datum": null,
+      "status": "papier",
+      "bestand": null,
+      "locatie": "",
+      "notities": ""
+    },
+    {
+      "id": "d-038",
+      "titel": "erWin: brandstofcircuit CFCA",
+      "type": "schema",
+      "datum": null,
+      "status": "verwijzing",
+      "bestand": null,
+      "locatie": "erWin (VW), samenvatten met bron, niet kopiëren",
+      "notities": ""
+    },
+    {
+      "id": "d-039",
+      "titel": "Foto's typeplaatjes en leidingen",
+      "type": "foto",
+      "datum": null,
+      "status": "nog_te_digitaliseren",
+      "bestand": null,
+      "locatie": "",
+      "notities": ""
+    }
+  ],
+  "storingen": [
+    {
+      "id": "st-p0088",
+      "titel": "Raildruk te hoog",
+      "codes": [
+        "P0088"
+      ],
+      "status": "in_onderzoek",
+      "eerste": "2026-12",
+      "klacht": "Warme motor: accelereren vanaf ±2.500 tpm geeft hevig geschok en plots geen vermogen; kan zelfs snelheid niet houden. Tijdens DPF-regeneratie al vanaf 1.900 tpm bij geringe vermogensvraag.",
+      "omstandigheden": "Warme motor, volle trek. Regeneratie maakt het erger (na-inspuiting belast het brandstofsysteem).",
+      "metingen_bekend": [
+        "Moment van uitval: gevraagd 1.650 bar, werkelijk 1.969 bar (ELM + Car Scanner, VW-profiel).",
+        "Raildruk volgt gevraagd tot ±1.600 bar en schiet daarna door.",
+        "Drukregeling (duty) loopt op tot ±50 % en blijft vlak terwijl de druk stijgt: ECU stuurt maximaal bij zonder effect.",
+        "Stationair normaal: gevraagd ±229 bar, werkelijk ±250 bar. Brandstoftemperatuur 34 °C (normaal).",
+        "22/12 avond: commanded ±1.600 / actual ±1.808 bar bij volle trek (+200–300 bar). P0088 daarna niet meer aanwezig.",
+        "Doseerklep N290: spoel 3,1 Ω (normaal ±2,5–3,5 Ω). Geen metaaldeeltjes op de klep."
+      ],
+      "hypothesen": [
+        {
+          "tekst": "Doseerklep N290 mechanisch haperend / vast open",
+          "zekerheid": "hoog",
+          "bewijs": "Regeling op max zonder effect; geen metaal; spoel elektrisch OK",
+          "tegen": "Goede weerstand bewijst mechanisch regelen niet"
+        },
+        {
+          "tekst": "Retourleiding geknikt, verstopt of verkeerd aangesloten",
+          "zekerheid": "middel",
+          "bewijs": "Overdruk past bij te weinig retour",
+          "tegen": "Nog niet nagekeken"
+        },
+        {
+          "tekst": "Drukregelklep rail N276 defect of verkeerde variant ondanks nieuwe Bosch (of inleerwaarden)",
+          "zekerheid": "middel",
+          "bewijs": "Recent vervangen",
+          "tegen": ""
+        },
+        {
+          "tekst": "Hogedrukpomp zelf (slijtage klepopening, intern defect)",
+          "zekerheid": "laag",
+          "bewijs": "",
+          "tegen": "Pomp geeft meestal te weinig druk (P0087), geen overdruk; geen metaal"
+        }
+      ],
+      "checklist": [
+        {
+          "tekst": "Metaalcheck doseerklep",
+          "gedaan": true,
+          "resultaat": "Geen metaaldeeltjes",
+          "datum": "2026-12-22"
+        },
+        {
+          "tekst": "Spoelweerstand N290 (200 Ω-bereik)",
+          "gedaan": true,
+          "resultaat": "3,1 Ω",
+          "datum": "2026-12-22"
+        },
+        {
+          "tekst": "Opening pomp controleren met lampje (metaal?)",
+          "gedaan": false,
+          "resultaat": "",
+          "datum": null
+        },
+        {
+          "tekst": "Isolatie spoel naar massa meten",
+          "gedaan": false,
+          "resultaat": "",
+          "datum": null
+        },
+        {
+          "tekst": "Warme meting spoel",
+          "gedaan": false,
+          "resultaat": "",
+          "datum": null
+        },
+        {
+          "tekst": "Retourleidingen doorblazen (1–2 bar, richting tank, bril, tankdop eraf; niet door retour verstuivers of filterhuis)",
+          "gedaan": false,
+          "resultaat": "",
+          "datum": null
+        },
+        {
+          "tekst": "Retourleidingen volgen: knik/platgedrukt/verkeerd aangesloten (foto + tape + nummer)",
+          "gedaan": false,
+          "resultaat": "",
+          "datum": null
+        },
+        {
+          "tekst": "Nieuwe doseerklep monteren (schoon, O-ringen met diesel, 2 Nm dan 6,5–7 Nm)",
+          "gedaan": false,
+          "resultaat": "",
+          "datum": null
+        },
+        {
+          "tekst": "Foutcodes wissen + testrit met Log FUEL en Log AIR",
+          "gedaan": false,
+          "resultaat": "",
+          "datum": null
+        },
+        {
+          "tekst": "Langere rit incl. regeneratie",
+          "gedaan": false,
+          "resultaat": "",
+          "datum": null
+        }
+      ],
+      "volgende_stap": "Nieuwe doseerklep (Bosch 0 928 400 706) monteren zodra geleverd, daarna testrit met Log FUEL. Succes = werkelijke druk volgt gevraagde ook boven 1.600 bar en geen P0088.",
+      "conclusie": "",
+      "oplossing": "",
+      "verificatie": "",
+      "advies": "Niet vol gas rijden zolang dit open is. Vakantie in huidige toestand afgeraden; met nieuwe klep en geslaagde testrit haalbaar. Vangnet: dieselspecialist reserveren.",
+      "logboek": [
+        {
+          "datum": "2026-12-22",
+          "tekst": "Diagnose met Claude AI: overdruk boven 1.600 bar, regeling vlak op ±50 %. Doseerklep N290 verdacht."
+        },
+        {
+          "datum": "2026-12-22",
+          "tekst": "Doseerklep besteld bij Winparts (levering vertraagd door PostNL)."
+        },
+        {
+          "datum": "2026-12-23",
+          "tekst": "Depot 79: dossier aangemaakt met alle bekende metingen."
+        }
+      ]
+    },
+    {
+      "id": "st-p0299",
+      "titel": "Turbodruk te laag",
+      "codes": [
+        "P0299"
+      ],
+      "status": "open",
+      "eerste": "vóór 12/2026",
+      "klacht": "Gevoel geen 180 pk. Bestond al langer dan P0088.",
+      "omstandigheden": "Bij volle trek; turbodruk stort in (±1 bar tekort) terwijl gevraagd hoog blijft.",
+      "metingen_bekend": [
+        "Luchtmassa tot ±117 g/s; turbodruk bouwt op. Dip midden grafiek waarschijnlijk overschakelen tussen de twee turbo's.",
+        "Gelogde turbodruk was vóór de intercooler ('air cooler inlet').",
+        "Log ±48 s: gaspedaal ±60 %, eerst turbodruk weg, daarna raildruk (volgorde onbetrouwbaar: ELM met veel waarden ververst traag).",
+        "Intake manifold absolute pressure (standaard-OBD) stopt op 2.550 hPa: meetgrens, geen echte druk.",
+        "Charge pressure 72,11 psi bij stilstaande motor klopt niet: omrekenfout of andere grootheid."
+      ],
+      "hypothesen": [
+        {
+          "tekst": "Gevolg van ECU-ingreep na overdruk (P0088)",
+          "zekerheid": "middel",
+          "bewijs": "Gevraagde turbodruk valt weg na raildrukpiek",
+          "tegen": "P0299 bestond al eerder"
+        },
+        {
+          "tekst": "Apart boostlek (intercooler, slangen, klemmen)",
+          "zekerheid": "middel",
+          "bewijs": "Bestond al langer",
+          "tegen": ""
+        },
+        {
+          "tekst": "Vacuümslangen N75/tweede klep verwisseld of lek; actuatoren/omschakelklep biturbo; vacuümpomp",
+          "zekerheid": "laag",
+          "bewijs": "",
+          "tegen": ""
+        },
+        {
+          "tekst": "Tweedehands turbo",
+          "zekerheid": "laag",
+          "bewijs": "",
+          "tegen": "Bouwt druk op tot ±117 g/s luchtmassa"
+        }
+      ],
+      "checklist": [
+        {
+          "tekst": "Sensorcheck motor uit: alle drukken ±1.000 hPa",
+          "gedaan": false,
+          "resultaat": "",
+          "datum": null
+        },
+        {
+          "tekst": "Aparte luchtlog (Log AIR) na herstel P0088",
+          "gedaan": false,
+          "resultaat": "",
+          "datum": null
+        },
+        {
+          "tekst": "Vacuümslangen volgen (dun) en vergelijken met schema",
+          "gedaan": false,
+          "resultaat": "",
+          "datum": null
+        },
+        {
+          "tekst": "Rooktest inlaatsysteem laten doen",
+          "gedaan": false,
+          "resultaat": "",
+          "datum": null
+        }
+      ],
+      "volgende_stap": "Eerst P0088 oplossen. Dan Log AIR: als P0299 verdwijnt was het een gevolg; zo niet, zoekvolgorde boostlek + rooktest.",
+      "conclusie": "",
+      "oplossing": "",
+      "verificatie": "",
+      "advies": "",
+      "logboek": [
+        {
+          "datum": "2026-12-22",
+          "tekst": "Onderscheid nog te maken: gevolg overdruk of apart boostlek."
+        }
+      ]
+    }
+  ],
+  "metingen": [],
+  "beslissingen": [
+    {
+      "id": "b-001",
+      "datum": "2026-12-22",
+      "onderwerp": "AI in diagnose-app",
+      "keuze": "Nog geen OpenRouter/AI-API",
+      "reden": "Eerst bus herstellen en diagnose bewijzen; regels detecteren, AI legt uit",
+      "vervolg": ""
+    },
+    {
+      "id": "b-002",
+      "datum": "2026-12-23",
+      "onderwerp": "Kilometerstand",
+      "keuze": "Handmatig bijwerken (206.xxx)",
+      "reden": "ELM-uitlezing alleen als betrouwbaar",
+      "vervolg": "Exacte stand invullen"
+    }
+  ]
+}
