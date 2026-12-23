@@ -230,3 +230,4 @@ textarea { min-height: 96px; resize: vertical; }
 .h79.h79-foto { height: auto; aspect-ratio: 3 / 2; max-height: 82vh; background: #111; }
 @media (max-width: 520px) { .h79.h79-foto { height: auto; } }
 .h79-foto ~ .garage-na-hangar { margin-top: 12px; }
+.vk .beeld img.uitgeknipt { object-fit: contain; padding: 14px 18px 8px; filter: drop-shadow(0 10px 8px rgba(0,0,0,.28)); }
