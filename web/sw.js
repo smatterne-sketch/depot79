@@ -1,5 +1,5 @@
 // Depot 79 service worker: app-schil offline, API network-first met cache als terugval (alleen lezen).
-const CACHE = "depot79-v7";
+const CACHE = "depot79-v8";
 const BEHOUD = ["depot79-deel"];
 const SCHIL = ["./", "index.html", "css/app.css", "js/app.js", "js/ui.js", "js/grafiek.js", "js/hangar.js", "js/film.js", "js/garagestijlen.js", "js/views/garage.js", "js/views/voertuig.js",
   "js/views/storing.js", "js/views/log.js", "js/views/kosten.js", "js/views/export.js", "js/views/verhaal.js", "js/media.js", "manifest.webmanifest", "icon.svg", "icon-180.png"];
