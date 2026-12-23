@@ -16,9 +16,9 @@ function plaatsen(f) {
   const w = (slug, k) => SPRITE[slug].w * S * k;
   return {
     camper: { x: D.x - 28 - w("camper", fa), y: achterY, k: fa },
-    boot: { x: D.x + D.w + 28, y: achterY, k: fa },
-    multivan: { x: D.x + 0.12 * D.w - w("multivan", fv), y: voorY, k: fv },
-    capri: { x: D.x + 0.88 * D.w, y: voorY, k: fv },
+    capri: { x: D.x + D.w + 28, y: achterY, k: fa },
+    boot: { x: D.x + 0.44 * D.w - w("boot", fv), y: voorY, k: fv },
+    multivan: { x: D.x + 0.86 * D.w, y: voorY, k: fv },
     ...(f.park || {}),
   };
 }
@@ -151,6 +151,26 @@ export function startFilm(root, voertuigen, { bijKeuze } = {}) {
     await tween(900, (t) => { const q = gemak(t); zet(slug, sp.x, wegY + (sp.y - wegY) * q, k0 + (sp.k - k0) * q); });
     sorteer(); delete lab[slug].dataset.verborgen; plaatsLabels();
   }
+  // Multivan trekt de boot; aan de oprit wordt die losgekoppeld: boot linksonder, Multivan rijdt door naar rechtsonder.
+  async function konvooi() {
+    const m = g.multivan, b = g.boot; if (!m || !b) { if (m) await aankomst("multivan"); return; }
+    m.style.display = ""; b.style.display = ""; lab.multivan.dataset.verborgen = "1"; lab.boot.dataset.verborgen = "1";
+    const wb = SPRITE.boot.w * S, wm = SPRITE.multivan.w * S, haak = 4 * S, Y = f.ROAD;
+    const bootRechtsFinal = spots.boot.x + SPRITE.boot.w * S * spots.boot.k;    // rechterkant boot op zijn plek
+    const stopM = bootRechtsFinal - haak;                                          // Multivan-achterkant bij die plek
+    const startM = -wm - 60;
+    const zetKonvooi = (mx) => { zet("multivan", mx, Y, 1); zet("boot", mx - wb + haak, Y, 1); };
+    sorteer();
+    await tween(Math.abs(stopM - startM) / (0.3 * f.W / 1200), (t) => zetKonvooi(startM + (stopM - startM) * uit(t)));
+    await wacht(500); // loskoppelen
+    const b0 = { ...pos.boot }, m0 = { ...pos.multivan }, sb = spots.boot, sm = spots.multivan;
+    await tween(1500, (t) => {
+      const qb = gemak(Math.min(1, t * 1.4)), qm = gemak(t);
+      zet("boot", b0.x + (sb.x - b0.x) * qb, b0.y + (sb.y - b0.y) * qb, b0.k + (sb.k - b0.k) * qb);
+      zet("multivan", m0.x + (sm.x - m0.x) * qm, m0.y + (sm.y - m0.y) * qm, m0.k + (sm.k - m0.k) * qm);
+    });
+    sorteer(); delete lab.multivan.dataset.verborgen; delete lab.boot.dataset.verborgen; plaatsLabels();
+  }
   async function rondje(slug) {
     const sp = spots[slug], p = pos[slug]; lab[slug].dataset.verborgen = "1"; plaatsLabels();
     await tween(800, (t) => { const q = gemak(t); zet(slug, p.x, p.y + (f.ROAD - p.y) * q, p.k + (1 - p.k) * q); });
@@ -166,7 +186,7 @@ export function startFilm(root, voertuigen, { bijKeuze } = {}) {
     const p = pos[slug], sp = SPRITE[slug], midden = D.x + D.w / 2;
     lab[slug].dataset.verborgen = "1"; plaatsLabels();
     g[slug].querySelector(".fl-img").setAttribute("filter", "url(#fl-fel)");
-    if (rustig) return;
+    if (rustig || slug === "boot") { g[slug].querySelector(".fl-glow").setAttribute("opacity", "1"); await wacht(rustig ? 0 : 550); return; }
     const poortOpen = naarPoort(1);
     // eerst naar de oprit voor de deur
     const xs = midden - (sp.w * S * 0.75) / 2;
@@ -215,7 +235,11 @@ export function startFilm(root, voertuigen, { bijKeuze } = {}) {
     (async () => {
       await wacht(500);
       const poortOpen = (async () => { await wacht(1800); await naarPoort(1); })();
-      for (const s of volgorde) { aankomst(s); await wacht(1100 + Math.random() * 1500); if (!leeft()) return; }
+      if (g.capri) { aankomst("capri"); await wacht(1600); }
+      if (!leeft()) return;
+      if (g.camper) { aankomst("camper"); await wacht(1900); }
+      if (!leeft()) return;
+      await konvooi();
       await poortOpen;
     })();
   }
@@ -224,7 +248,8 @@ export function startFilm(root, voertuigen, { bijKeuze } = {}) {
     while (leeft()) {
       await wacht(22000 + Math.random() * 25000);
       if (!leeft() || bezig || document.hidden) continue;
-      const s = Object.keys(g)[Math.floor(Math.random() * Object.keys(g).length)];
+      const kandidaten = Object.keys(g).filter((x) => x !== "boot"); // de boot rijdt niet zelf
+      const s = kandidaten[Math.floor(Math.random() * kandidaten.length)];
       await rondje(s);
     }
   })();
