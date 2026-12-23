@@ -176,3 +176,15 @@ textarea { min-height: 96px; resize: vertical; }
 .garage-na-hangar { position: relative; margin-top: -26px; }
 @media (max-width: 520px) { .h79 { margin: -12px -12px 0; height: 230px; } .garage-na-hangar { margin-top: -14px; } }
 @media (prefers-reduced-motion: reduce) { .h79-neon-a, .h79-neon-b, .h79-ster, .h79-scherm, .h79-reflectie { animation: none; } }
+.h79-stijlknop { position: absolute; right: 12px; top: 12px; z-index: 2; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35);
+  background: rgba(10,12,18,.55); color: #fff; font-weight: 650; font-size: .9rem; backdrop-filter: blur(6px); cursor: pointer; }
+.h79-regen { animation: h79regen .6s linear infinite; }
+@keyframes h79regen { from { transform: translate(0, 0); } to { transform: translate(-17px, 60px); } }
+.h79-wolk { animation: h79wolk 60s linear infinite; }
+@keyframes h79wolk { from { transform: translateX(-80px); } to { transform: translateX(80px); } }
+.h79-lamp, .h79-raam { animation: h79twinkel 3.5s ease-in-out infinite alternate; }
+.h79-kapot { animation: h79kapot 5s infinite; }
+@keyframes h79kapot { 0%, 30%, 34%, 70%, 100% { opacity: 1; } 31%, 33%, 72%, 76% { opacity: .1; } 74% { opacity: .6; } }
+.h79-lichtbak { animation: h79flikker 13s infinite 4s; }
+.h79-ledstrip { animation: h79twinkel 2.5s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .h79-regen, .h79-wolk, .h79-lamp, .h79-raam, .h79-kapot, .h79-lichtbak, .h79-ledstrip { animation: none; } }

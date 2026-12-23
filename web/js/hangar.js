@@ -2,7 +2,7 @@
 // Voertuigen komen in onregelmatige volgorde aan, rijden voorbij, of rijden de hangar in/uit; de poort rolt open
 // en toont office, werkbank, werkbrug en stalling. Respecteert "beweging beperken" en pauzeert buiten beeld.
 
-const W = 1200, H = 440, ROAD = 418, DOOR = { x: 420, y: 168, w: 360, h: 162 };
+import { W, H, ROAD, DOOR, STIJLEN, STIJL_VOLGORDE, binnen } from "./garagestijlen.js";
 const NS = "http://www.w3.org/2000/svg";
 
 // ------------------------------------------------------------------ voertuigen (zijaanzicht, rijrichting rechts, oorsprong = achteraan op de grond)
@@ -56,80 +56,34 @@ const VOERTUIGEN = [
 ];
 
 // ------------------------------------------------------------------ scène
-export function hangarHtml() {
-  const golf = Array.from({ length: 49 }, (_, i) => `<line x1="${302 + i * 12.3}" y1="40" x2="${302 + i * 12.3}" y2="330"/>`).join("");
-  const lamellen = Array.from({ length: 14 }, (_, i) => `<rect x="${DOOR.x}" y="${DOOR.y + i * 11.6}" width="${DOOR.w}" height="10.6" fill="${i % 2 ? "#9aa3ad" : "#a8b0b9"}"/>`).join("");
-  return `<div class="h79" aria-label="Hangar79: geanimeerde garage met Multivan met MasterCraft, Capri en McLouis camper" role="img">
+export const huidigeStijl = () => { const s = localStorage.getItem("depot79-stijl"); return STIJLEN[s] ? s : "hangar"; };
+export const zetStijl = (s) => localStorage.setItem("depot79-stijl", s);
+export { STIJLEN, STIJL_VOLGORDE };
+
+export function hangarHtml(stijl = huidigeStijl()) {
+  const st = STIJLEN[stijl];
+  const poort = st.poort === "schuif"
+    ? `<g class="h79-poort-l">${st.poortL}</g><g class="h79-poort-r">${st.poortR}</g>`
+    : `<g clip-path="url(#h79-opening)"><g class="h79-poort"><rect x="${DOOR.x}" y="${DOOR.y}" width="${DOOR.w}" height="${DOOR.h}" fill="${st.poortOnder}"/>${st.poortSvg}</g></g>`;
+  return `<div class="h79 h79-${stijl}" data-stijl="${stijl}" aria-label="${st.naam}: geanimeerde garage met Multivan met MasterCraft, Capri en McLouis camper" role="img">
   <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" xmlns="${NS}">
     <defs>
-      <linearGradient id="h79-lucht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1022"/><stop offset=".55" stop-color="#2a2550"/><stop offset="1" stop-color="#c2604a"/></linearGradient>
-      <linearGradient id="h79-gevel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a525c"/><stop offset="1" stop-color="#2c3138"/></linearGradient>
-      <linearGradient id="h79-vloer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b525b"/><stop offset="1" stop-color="#6b737c"/></linearGradient>
       <radialGradient id="h79-licht" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/></radialGradient>
       <filter id="h79-gloed" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       <clipPath id="h79-opening"><rect x="${DOOR.x}" y="${DOOR.y}" width="${DOOR.w}" height="${DOOR.h}"/></clipPath>
       <clipPath id="h79-binnen"><rect class="h79-cliprect" x="0" y="0" width="${W}" height="${H}"/></clipPath>
     </defs>
-    <rect width="${W}" height="${H}" fill="url(#h79-lucht)"/>
-    <g fill="#fff" opacity=".7">${[[80, 40], [210, 80], [330, 30], [520, 22], [700, 36], [860, 60], [1010, 28], [1130, 74], [960, 110], [150, 130]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 1.2 : 1.8}" class="h79-ster" style="animation-delay:${i * 0.7}s"/>`).join("")}</g>
-    <path d="M0,300 Q120,240 260,270 T520,250 T800,262 T1060,240 T1200,262 V340 H0 Z" fill="#1b1d33"/>
-    <path d="M0,320 Q200,290 400,305 T800,300 T1200,296 V380 H0 Z" fill="#151627"/>
-    <!-- hangar -->
-    <path d="M290,332 V132 Q600,26 910,132 V332 Z" fill="url(#h79-gevel)"/>
-    <clipPath id="h79-gevelclip"><path d="M290,332 V132 Q600,26 910,132 V332 Z"/></clipPath>
-    <g stroke="#000" stroke-opacity=".18" stroke-width="2" clip-path="url(#h79-gevelclip)">${golf}</g>
-    <path d="M286,134 Q600,22 914,134" stroke="#6b737c" stroke-width="8" fill="none" stroke-linecap="round"/>
-    <rect x="290" y="326" width="620" height="8" fill="#22262b"/>
-    <!-- binnenkant -->
-    <g clip-path="url(#h79-opening)">
-      <rect x="${DOOR.x}" y="${DOOR.y}" width="${DOOR.w}" height="${DOOR.h}" fill="#262a31"/>
-      <path d="M${DOOR.x},292 H${DOOR.x + DOOR.w} V330 H${DOOR.x} Z" fill="url(#h79-vloer)"/>
-      ${[470, 600, 730].map((x) => `<rect x="${x - 34}" y="176" width="68" height="4" rx="2" fill="#fff7dc" class="h79-tl"/>`).join("")}
-      <!-- office -->
-      <g><rect x="428" y="224" width="84" height="70" fill="#1d2b3a" stroke="#8fa3b6" stroke-width="2"/><path d="M456,224 V294 M484,224 V294" stroke="#8fa3b6" stroke-width="1.5"/>
-        <rect x="440" y="258" width="56" height="5" fill="#a07850"/><rect x="452" y="242" width="22" height="14" rx="1" fill="#5fb3ff" class="h79-scherm"/><rect x="461" y="256" width="4" height="3" fill="#333"/>
-        <circle cx="488" cy="246" r="5" fill="#ffd27a" opacity=".85"/><path d="M488,251 V258" stroke="#777" stroke-width="2"/>
-        <rect x="446" y="263" width="3" height="28" fill="#555"/><rect x="489" y="263" width="3" height="28" fill="#555"/>
-        <text x="470" y="219" font-size="9" fill="#cfd8e2" text-anchor="middle" font-family="system-ui,sans-serif" letter-spacing="2">OFFICE</text></g>
-      <!-- werkbank + gereedschapsbord -->
-      <g><rect x="520" y="200" width="78" height="52" fill="#3b4049" stroke="#555c66"/>
-        <g stroke="#c8ced6" stroke-width="3" stroke-linecap="round"><path d="M530,210 V236"/><path d="M540,208 L546,240"/><path d="M556,210 V230 M552,210 H560"/><path d="M570,208 V238"/><path d="M582,212 L590,234"/></g>
-        <circle cx="584" cy="242" r="5" fill="none" stroke="#c8ced6" stroke-width="2.5"/>
-        <rect x="518" y="266" width="82" height="6" fill="#7a5a3a"/><rect x="522" y="272" width="4" height="22" fill="#555"/><rect x="592" y="272" width="4" height="22" fill="#555"/>
-        <rect x="532" y="276" width="34" height="18" rx="2" fill="#c62f2f"/><path d="M532,282 H566 M532,288 H566" stroke="#7d1b1b"/><rect x="548" y="258" width="22" height="8" fill="#e0741f"/></g>
-      <!-- werkbrug -->
-      <g><rect x="612" y="206" width="9" height="88" fill="#e3b21b"/><rect x="699" y="206" width="9" height="88" fill="#e3b21b"/><rect x="606" y="202" width="108" height="6" fill="#c99a12"/>
-        <path d="M621,262 L650,266 M699,262 L670,266" stroke="#9aa1a9" stroke-width="4"/>
-        <path d="M624,258 L636,246 H684 L696,258 Z" fill="#30353c" opacity=".85"/><circle cx="638" cy="262" r="6" fill="#111"/><circle cx="682" cy="262" r="6" fill="#111"/>
-        <rect x="640" y="286" width="40" height="6" rx="2" fill="#4a5058"/></g>
-      <!-- stalling -->
-      <g><path d="M716,330 L722,294 M752,330 L756,294 M778,330 L780,294" stroke="#e8e8e8" stroke-width="2" opacity=".7"/>
-        <rect x="722" y="214" width="18" height="18" rx="3" fill="#2f6fde"/><text x="731" y="228" font-size="13" fill="#fff" text-anchor="middle" font-weight="700" font-family="system-ui,sans-serif">P</text>
-        <path d="M720,294 Q728,262 752,260 Q772,262 778,294 Z" fill="#5a4a3a" opacity=".9"/><path d="M728,280 Q750,270 772,282" stroke="#3f342a" stroke-width="2" fill="none"/></g>
-      <rect x="${DOOR.x}" y="${DOOR.y}" width="${DOOR.w}" height="${DOOR.h}" fill="#000" class="h79-donker"/>
-    </g>
-    <!-- poort (rolpoort) -->
-    <g clip-path="url(#h79-opening)"><g class="h79-poort"><rect x="${DOOR.x}" y="${DOOR.y}" width="${DOOR.w}" height="${DOOR.h}" fill="#7d858e"/>${lamellen}<rect x="${DOOR.x + DOOR.w / 2 - 14}" y="${DOOR.y + DOOR.h - 10}" width="28" height="4" rx="2" fill="#5d646c"/></g></g>
-    <rect x="${DOOR.x - 8}" y="${DOOR.y - 14}" width="${DOOR.w + 16}" height="14" rx="3" fill="#3a3f46"/>
-    <path d="M${DOOR.x - 8},${DOOR.y} V330 M${DOOR.x + DOOR.w + 8},${DOOR.y} V330" stroke="#e0741f" stroke-width="6"/>
-    <path d="M${DOOR.x - 8},${DOOR.y} V330 M${DOOR.x + DOOR.w + 8},${DOOR.y} V330" stroke="#1d2024" stroke-width="6" stroke-dasharray="10 10"/>
-    <!-- neon -->
-    <g class="h79-neon" font-family="DejaVu Sans, Arial Black, Arial, sans-serif" font-weight="800" text-anchor="middle" filter="url(#h79-gloed)">
-      <rect x="452" y="98" width="296" height="54" rx="10" fill="#0b0d12" opacity=".75"/>
-      <text x="566" y="140" font-size="40" fill="none" stroke="#5ff4ff" stroke-width="2.6" letter-spacing="3" class="h79-neon-a">HANGAR</text>
-      <text x="706" y="140" font-size="40" fill="none" stroke="#ff7a1a" stroke-width="2.8" class="h79-neon-b">79</text>
-    </g>
-    <!-- lantaarns -->
-    ${[150, 1050].map((x) => `<g><rect x="${x}" y="250" width="5" height="120" fill="#22252b"/><path d="M${x + 2},252 h22" stroke="#22252b" stroke-width="4"/><circle cx="${x + 24}" cy="256" r="5" fill="#ffe7a8" filter="url(#h79-gloed)"/></g>`).join("")}
-    <!-- oprit + weg -->
-    <path d="M${DOOR.x - 10},332 L${DOOR.x - 50},376 H${DOOR.x + DOOR.w + 50} L${DOOR.x + DOOR.w + 10},332 Z" fill="#4a4f57"/>
+    ${st.achtergrond}
+    ${st.gebouw}
+    <g clip-path="url(#h79-opening)">${binnen(st.binnen)}<rect x="${DOOR.x}" y="${DOOR.y}" width="${DOOR.w}" height="${DOOR.h}" fill="#000" class="h79-donker"/></g>
+    ${poort}
+    ${st.voor}
+    ${st.grond}
     <path d="M${DOOR.x},332 L${DOOR.x - 40},376 H${DOOR.x + DOOR.w + 40} L${DOOR.x + DOOR.w},332 Z" fill="url(#h79-licht)" class="h79-spill" opacity="0"/>
-    <rect x="0" y="372" width="${W}" height="${H - 372}" fill="#1f2226"/>
-    <path d="M0,374 H${W}" stroke="#555b63" stroke-width="3"/>
-    <path d="M0,428 H${W}" stroke="#d7d9dc" stroke-width="3" stroke-dasharray="34 26" opacity=".55"/>
-    <g opacity=".16"><ellipse cx="600" cy="392" rx="170" ry="9" fill="#ff7a1a" class="h79-reflectie"/></g>
     <g class="h79-voertuigen" clip-path="url(#h79-binnen)"></g>
-  </svg></div>`;
+    ${st.regen ? `<g class="h79-regen" stroke="#9fb4d8" stroke-width="1.2" opacity=".35">${Array.from({ length: 70 }, (_, i) => { const x = (i * 173) % W, y = (i * 97) % H; return `<line x1="${x}" y1="${y}" x2="${x - 4}" y2="${y + 14}"/><line x1="${x}" y1="${y - H}" x2="${x - 4}" y2="${y - H + 14}"/>`; }).join("")}</g>` : ""}
+  </svg>
+  <button class="h79-stijlknop" type="button" aria-label="Andere garagestijl">◐ ${st.naam}</button></div>`;
 }
 
 // ------------------------------------------------------------------ animatie
@@ -140,10 +94,19 @@ const wacht = (ms) => new Promise((r) => setTimeout(r, ms));
 export function startHangar(root) {
   const el = root.querySelector(".h79"); if (!el) return;
   const svg = el.querySelector("svg"), laag = svg.querySelector(".h79-voertuigen"), poort = svg.querySelector(".h79-poort");
+  const poortL = svg.querySelector(".h79-poort-l"), poortR = svg.querySelector(".h79-poort-r");
+  el.querySelector(".h79-stijlknop")?.addEventListener("click", () => {
+    const l = STIJL_VOLGORDE, nieuw = l[(l.indexOf(el.dataset.stijl) + 1) % l.length];
+    zetStijl(nieuw); gestopt = true;
+    const tmp = document.createElement("div"); tmp.innerHTML = hangarHtml(nieuw);
+    el.replaceWith(tmp.firstElementChild); startHangar(root);
+  });
   const donker = svg.querySelector(".h79-donker"), spill = svg.querySelector(".h79-spill"), clip = svg.querySelector(".h79-cliprect");
   const rustig = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let open = 0, zichtbaar = true, gestopt = false;
-  const zetPoort = (o) => { open = o; poort.setAttribute("transform", `translate(0 ${-o * (DOOR.h - 6)})`); donker.setAttribute("opacity", String(0.55 * (1 - o))); spill.setAttribute("opacity", String(o)); };
+  const zetPoort = (o) => { open = o;
+    if (poort) poort.setAttribute("transform", `translate(0 ${-o * (DOOR.h - 6)})`);
+    else { poortL.setAttribute("transform", `translate(${-o * (DOOR.w / 2 + 6)} 0)`); poortR.setAttribute("transform", `translate(${o * (DOOR.w / 2 + 6)} 0)`); } donker.setAttribute("opacity", String(0.55 * (1 - o))); spill.setAttribute("opacity", String(o)); };
   zetPoort(rustig ? 1 : 0);
   if (rustig) { laag.innerHTML = `<g transform="translate(250 ${ROAD})">${CAPRI}</g><g transform="translate(830 ${ROAD})">${CAMPER}</g>`; return; }
 
@@ -153,7 +116,7 @@ export function startHangar(root) {
   const tween = (ms, f) => new Promise((klaar) => {
     let t0 = null, gepauzeerd = 0, laatst = 0;
     const stap = (nu) => {
-      if (!leeft()) { gestopt = true; io.disconnect(); return klaar(); }
+      if (!leeft() || gestopt) { gestopt = true; io.disconnect(); return klaar(); }
       if (!zichtbaar || document.hidden) { laatst = nu; gepauzeerd += 16; requestAnimationFrame(stap); return; }
       if (t0 === null) t0 = nu;
       const t = Math.min(1, (nu - t0) / ms);
