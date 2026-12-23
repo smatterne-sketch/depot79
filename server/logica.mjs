@@ -70,7 +70,7 @@ export function voertuigStatus(b, vandaag) {
   const telSnel = oh.filter((o) => o.deadline.status === "binnenkort").length;
   const telOnb = oh.filter((o) => o.deadline.status === "onbekend").length;
   let kleur = "groen", tekst = "In orde";
-  if (open.length) { kleur = "rood"; tekst = `${open.length} open probleem${open.length > 1 ? "en" : ""}`; }
+  if (open.length) { kleur = "rood"; tekst = open.length > 1 ? `${open.length} open problemen` : "1 open probleem"; }
   else if (telLaat) { kleur = "rood"; tekst = `${telLaat} onderhoud te laat`; }
   else if (telSnel || (b.voertuig.aandacht || []).length) { kleur = "oranje"; tekst = telSnel ? `${telSnel} onderhoud binnenkort` : "Aandachtspunt"; }
   else if (telOnb === oh.length && oh.length) { kleur = "grijs"; tekst = "Onderhoudsdata aanvullen"; }

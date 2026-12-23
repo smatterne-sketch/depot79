@@ -1,0 +1,8 @@
+[Unit]
+Description=Depot 79: garagedata naar de Obsidian-vault pushen
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=@OWNER@
+ExecStart=/bin/bash /opt/depot79/src/deploy/homeserver/vault-sync.sh
