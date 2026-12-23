@@ -51,7 +51,7 @@ const CAMPER = `
 
 // Echte foto's (uitgeknipt, transparant). Maten in dezelfde eenheden als de tekeningen; oorsprong = achteraan op de grond.
 const FOTO = {
-  multivan: null, // volgt
+  multivan: { href: "beelden/multivan.webp", w: 200, h: 85 },
   trailer: { href: "beelden/boot-trailer.webp", w: 270, h: 114 },
   camper: { href: "beelden/camper.webp", w: 262, h: 107 },
   capri: { href: "beelden/capri.webp", w: 172, h: 65 },
