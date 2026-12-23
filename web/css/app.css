@@ -227,3 +227,6 @@ textarea { min-height: 96px; resize: vertical; }
   .fb-titel { page-break-after: always; min-height: 90vh; display: flex; flex-direction: column; justify-content: center; }
   .fb-hoofdstuk { page-break-before: always; border: 0; } .fb-moment { page-break-inside: avoid; } .fb-moment img { max-height: 80vh; object-fit: contain; }
 }
+.h79.h79-foto { height: auto; aspect-ratio: 3 / 2; max-height: 82vh; background: #111; }
+@media (max-width: 520px) { .h79.h79-foto { height: auto; } }
+.h79-foto ~ .garage-na-hangar { margin-top: 12px; }

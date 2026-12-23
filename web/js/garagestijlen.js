@@ -118,6 +118,7 @@ export const STIJLEN = {
   // ---------------------------------------------------------------- 3. achterbuurt-werkplaats
   steeg: {
     naam: "Achterbuurt", poort: "rol",
+    foto: { dicht: "beelden/achterbuurt-dicht.jpg", open: "beelden/achterbuurt-open.jpg", W: 1536, H: 1024, DOOR: { x: 604, y: 402, w: 352, h: 283 }, ROAD: 988, S: 3.2, poort: "rol" },
     achtergrond: `
       <linearGradient id="h79-lucht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#11141a"/><stop offset="1" stop-color="#3a3530"/></linearGradient>
       <rect width="${W}" height="${H}" fill="url(#h79-lucht)"/>
