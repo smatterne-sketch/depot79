@@ -47,6 +47,7 @@ export async function toon() {
         <div class="titel"><h1>${e(v.titel)}</h1>${v.sub ? `<div class="zacht">${e(v.sub)}</div>` : ""}</div>${v.kopRechts || ""}`;
       kop.querySelector("[data-terug]")?.addEventListener("click", (ev) => { location.hash = ev.currentTarget.dataset.terug; });
       document.title = v.titel === "Depot 79" ? "Depot 79" : `${v.titel} · Depot 79`;
+      document.body.classList.toggle("film-modus", !!v.volScherm);
       main.innerHTML = v.html;
       v.bind?.(main);
       if (!v.behoudScroll) window.scrollTo(0, 0);

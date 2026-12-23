@@ -1,6 +1,6 @@
 // Startscherm: de garage met alle voertuigen.
 import { api, e, badge, teller, ICOON, datum, nl } from "../ui.js";
-import { hangarHtml, startHangar } from "../hangar.js";
+import { filmHtml, startFilm } from "../film.js";
 import { momentVanuitGarage } from "./verhaal.js";
 
 // Svens eigen uitgeknipte voertuigfoto's (ook gebruikt in de garagescène)
@@ -26,9 +26,9 @@ export async function garageView() {
           `<span class="zacht">Onderhoud: ${st.onderhoud_onbekend} items wachten op laatste uitvoering</span>`}</div>
       </div></a>`;
   }).join("");
-  const html = `${hangarHtml()}<div class="garage-na-hangar"><div class="knoppen" style="justify-content:flex-end;margin-bottom:10px"><button class="knop primair" data-moment-garage>+ Moment (foto of video)</button></div>
+  const html = `${filmHtml(voertuigen)}<div class="na-film"><div class="knoppen" style="justify-content:flex-end;margin-bottom:10px"><button class="knop primair" data-moment-garage>+ Moment (foto of video)</button></div>
     ${open.length ? `<div class="melding rood"><b>Open problemen:</b> ${open.map((s) => `<a href="#/v/${e(s.v.slug)}/storing/${e(s.id)}">${e(s.v.naam)} ${e(s.codes.join("/"))} — ${e(s.titel)}</a>`).join(" · ")}</div>` : ""}
     <div class="garage">${kaarten}</div>
     <p class="zacht klein" style="margin-top:22px">Depot 79 · data in de vault (<code>Projects/Depot 79/Garage</code>), AI-export zonder VIN, kenteken of factuurgegevens.</p></div>`;
-  return { titel: "Depot 79", sub: `Garage · ${voertuigen.length} voertuigen`, html, bind: (root) => { startHangar(root); root.querySelector("[data-moment-garage]").onclick = () => momentVanuitGarage(voertuigen); } };
+  return { titel: "Depot 79", sub: `Garage · ${voertuigen.length} voertuigen`, html, volScherm: true, bind: (root) => { startFilm(root, voertuigen, { bijKeuze: (slug) => { location.hash = `#/v/${slug}`; } }); root.querySelector("[data-moment-garage]").onclick = () => momentVanuitGarage(voertuigen); } };
 }

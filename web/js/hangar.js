@@ -50,7 +50,7 @@ const CAMPER = `
   ${wiel(52, 16)}${wiel(206, 16)}${lichten(0, 256, -40)}`;
 
 // Echte foto's (uitgeknipt, transparant). Maten in dezelfde eenheden als de tekeningen; oorsprong = achteraan op de grond.
-const FOTO = {
+export const FOTO = {
   multivan: { href: "beelden/multivan.webp", w: 200, h: 85 },
   trailer: { href: "beelden/boot-trailer.webp", w: 270, h: 114 },
   camper: { href: "beelden/camper.webp", w: 262, h: 107 },

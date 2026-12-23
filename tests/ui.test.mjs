@@ -57,6 +57,22 @@ try {
   }
   ok("garage-startscherm met 4 voertuigen op iPad, gsm en laptop, zonder horizontale scroll");
 
+  // 1b. filmische garage: voertuigen geparkeerd en aanklikbaar, labels met status, klik = dossier
+  {
+    const f = await pagina({ naam: "film", width: 1366, height: 1024 });
+    await f.evaluateOnNewDocument(() => sessionStorage.setItem("depot79-intro", "1")); // intro overslaan
+    await ga(f, "/"); await f.waitForSelector('.fl-v[data-slug="capri"]'); await new Promise((r) => setTimeout(r, 800));
+    assert.equal(await f.$$eval(".fl-v", (l) => l.length), 4);
+    const lt = await f.$eval(".fl-labels", (x) => x.innerText); assert.ok(lt.includes("Multivan") && lt.includes("P0088"), lt);
+    assert.ok(await f.evaluate(() => document.body.classList.contains("film-modus") && getComputedStyle(document.querySelector(".kop")).display === "none"));
+    const bx = await (await f.$('.fl-v[data-slug="capri"]')).boundingBox();
+    await f.mouse.click(bx.x + bx.width / 2, bx.y + bx.height / 2);
+    await f.waitForFunction(() => location.hash === "#/v/capri", { timeout: 8000 });
+    await f.waitForSelector(".tabs"); assert.ok(await f.evaluate(() => !document.body.classList.contains("film-modus")), "kop terug in het dossier");
+    await f.close();
+  }
+  ok("filmische garage: 4 voertuigen geparkeerd met labels, klik op Capri rijdt binnen en opent het dossier");
+
   const p = await pagina(IPAD);
   // 2. Multivan overzicht + tabs
   await ga(p, "/"); await klik(p, '[data-voertuig="multivan"]'); await p.waitForSelector(".tabs");
