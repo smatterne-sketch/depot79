@@ -39,6 +39,7 @@ export const STIJLEN = {
   // ---------------------------------------------------------------- 1. hangar (origineel)
   hangar: {
     naam: "Hangar", poort: "rol",
+    foto: { dicht: "beelden/hangar-dicht.jpg", open: "beelden/hangar-open.jpg", W: 1536, H: 1024, DOOR: { x: 580, y: 402, w: 374, h: 240 }, ROAD: 975, S: 2.65, poort: "rol", licht: [0.66, 0.62, 0.78] },
     achtergrond: `
       <linearGradient id="h79-lucht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1022"/><stop offset=".55" stop-color="#2a2550"/><stop offset="1" stop-color="#c2604a"/></linearGradient>
       <rect width="${W}" height="${H}" fill="url(#h79-lucht)"/>
@@ -72,6 +73,8 @@ export const STIJLEN = {
   // ---------------------------------------------------------------- 2. old barn
   barn: {
     naam: "Old barn", poort: "schuif",
+    foto: { dicht: "beelden/barn-dicht.jpg", open: "beelden/barn-open.jpg", W: 1536, H: 1024, DOOR: { x: 640, y: 485, w: 265, h: 188 }, ROAD: 985, S: 2.45, licht: [1, 0.98, 0.92],
+      schuif: { y: 483, h: 192, L: { x: 635, w: 135, naar: 252 }, R: { x: 770, w: 135, naar: 1146 }, open: { x0: 400, x1: 1140, y: 476, h: 198 } } },
     achtergrond: `
       <linearGradient id="h79-lucht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4a7a"/><stop offset=".5" stop-color="#d98a4e"/><stop offset="1" stop-color="#f4c47a"/></linearGradient>
       <rect width="${W}" height="${H}" fill="url(#h79-lucht)"/>
@@ -118,6 +121,7 @@ export const STIJLEN = {
   // ---------------------------------------------------------------- 3. achterbuurt-werkplaats
   steeg: {
     naam: "Achterbuurt", poort: "rol",
+    foto: { dicht: "beelden/achterbuurt-dicht.jpg", open: "beelden/achterbuurt-open.jpg", W: 1536, H: 1024, DOOR: { x: 604, y: 402, w: 352, h: 283 }, ROAD: 988, S: 2.85, poort: "rol", licht: [0.78, 0.64, 0.55] },
     achtergrond: `
       <linearGradient id="h79-lucht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#11141a"/><stop offset="1" stop-color="#3a3530"/></linearGradient>
       <rect width="${W}" height="${H}" fill="url(#h79-lucht)"/>
@@ -168,6 +172,7 @@ export const STIJLEN = {
   // ---------------------------------------------------------------- 4. Hong Kong hotspot
   hk: {
     naam: "Hong Kong", poort: "rol",
+    foto: { dicht: "beelden/hongkong-dicht.jpg", open: "beelden/hongkong-open.jpg", W: 1536, H: 1024, DOOR: { x: 540, y: 460, w: 458, h: 228 }, ROAD: 985, S: 2.75, poort: "rol", licht: [0.66, 0.56, 0.74] },
     achtergrond: `
       <linearGradient id="h79-lucht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05060f"/><stop offset=".7" stop-color="#1b0f2e"/><stop offset="1" stop-color="#3a1640"/></linearGradient>
       <rect width="${W}" height="${H}" fill="url(#h79-lucht)"/>

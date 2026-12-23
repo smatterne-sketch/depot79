@@ -49,10 +49,20 @@ const CAMPER = `
   <path d="M0,-42 C60,-34 120,-54 200,-38" stroke="#e0741f" stroke-width="2" fill="none"/>
   ${wiel(52, 16)}${wiel(206, 16)}${lichten(0, 256, -40)}`;
 
+// Echte foto's (uitgeknipt, transparant). Maten in dezelfde eenheden als de tekeningen; oorsprong = achteraan op de grond.
+const FOTO = {
+  multivan: { href: "beelden/multivan.webp", w: 200, h: 85 },
+  trailer: { href: "beelden/boot-trailer.webp", w: 270, h: 114 },
+  camper: { href: "beelden/camper.webp", w: 262, h: 107 },
+  capri: { href: "beelden/capri.webp", w: 172, h: 65 },
+};
+const sprite = (f, x = 0) => `<ellipse cx="${x + f.w / 2}" cy="-1" rx="${f.w * 0.47}" ry="${Math.max(3, f.h * 0.05)}" fill="#000" opacity=".38"/><image href="${f.href}" x="${x}" y="${-f.h}" width="${f.w}" height="${f.h}" preserveAspectRatio="none" filter="url(#h79-sfeer)"/>`;
+const MULTIVAN_LIJF = MULTIVAN.replace(/<g class="h79-trailer">[\s\S]*?<\/g>/, "");
+const multivanSvg = () => (FOTO.trailer ? sprite(FOTO.trailer, -FOTO.trailer.w + 4) : MULTIVAN.match(/<g class="h79-trailer">[\s\S]*?<\/g>/)[0]) + (FOTO.multivan ? sprite(FOTO.multivan) : MULTIVAN_LIJF);
 const VOERTUIGEN = [
-  { id: "multivan", svg: MULTIVAN, achter: 246, voor: 190, kans: 1.3 },
-  { id: "capri", svg: CAPRI, achter: 0, voor: 170, kans: 1 },
-  { id: "camper", svg: CAMPER, achter: 26, voor: 260, kans: 1 },
+  { id: "multivan", svg: multivanSvg(), achter: FOTO.trailer ? FOTO.trailer.w - 4 : 246, voor: FOTO.multivan?.w || 190, kans: 1.3, foto: !!FOTO.trailer || !!FOTO.multivan },
+  { id: "capri", svg: FOTO.capri ? sprite(FOTO.capri) : CAPRI, achter: 0, voor: FOTO.capri?.w || 170, kans: 1, foto: !!FOTO.capri },
+  { id: "camper", svg: FOTO.camper ? sprite(FOTO.camper) : CAMPER, achter: FOTO.camper ? 0 : 26, voor: FOTO.camper?.w || 260, kans: 1, foto: !!FOTO.camper },
 ];
 
 // ------------------------------------------------------------------ scène
@@ -60,8 +70,38 @@ export const huidigeStijl = () => { const s = localStorage.getItem("depot79-stij
 export const zetStijl = (s) => localStorage.setItem("depot79-stijl", s);
 export { STIJLEN, STIJL_VOLGORDE };
 
+function fotoHtml(stijl, st) {
+  const f = st.foto, D = f.DOOR, img = (src) => `<image href="${src}" x="0" y="0" width="${f.W}" height="${f.H}" preserveAspectRatio="none"/>`;
+  const geo = JSON.stringify({ W: f.W, H: f.H, ROAD: f.ROAD, DOOR: D, S: f.S, BIN: D.y + D.h });
+  const sc = f.schuif;
+  const poort = sc
+    ? `<g clip-path="url(#h79-openvlak)">${img(f.open)}</g>
+       <g class="h79-poort-l"><g clip-path="url(#h79-links)">${img(f.dicht)}</g></g><g class="h79-poort-r"><g clip-path="url(#h79-rechts)">${img(f.dicht)}</g></g>`
+    : `<g clip-path="url(#h79-opening)">${img(f.open)}</g><g clip-path="url(#h79-opening)"><g class="h79-poort"><g clip-path="url(#h79-opening)">${img(f.dicht)}</g></g></g>`;
+  return `<div class="h79 h79-foto h79-${stijl}" data-stijl="${stijl}" data-geo='${geo}' ${sc ? `data-schuif='${JSON.stringify(sc)}'` : ""} aria-label="${st.naam}: Hangar79 met voertuigen die aankomen en binnenrijden" role="img">
+  <svg viewBox="0 0 ${f.W} ${f.H}" preserveAspectRatio="xMidYMax slice" xmlns="${NS}">
+    <defs>
+      <radialGradient id="h79-licht" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#ffe2a8" stop-opacity=".45"/><stop offset="1" stop-color="#ffe2a8" stop-opacity="0"/></radialGradient>
+      <filter id="h79-gloed" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <clipPath id="h79-opening"><rect x="${D.x}" y="${D.y}" width="${D.w}" height="${D.h}"/></clipPath>
+      ${sc ? `<clipPath id="h79-links"><rect x="${sc.L.x}" y="${sc.y}" width="${sc.L.w}" height="${sc.h}"/></clipPath>
+      <clipPath id="h79-rechts"><rect x="${sc.R.x}" y="${sc.y}" width="${sc.R.w}" height="${sc.h}"/></clipPath>
+      <clipPath id="h79-openvlak"><rect class="h79-openrect" x="${sc.R.x}" y="${sc.open.y}" width="0" height="${sc.open.h}"/></clipPath>` : ""}
+      <clipPath id="h79-binnen"><rect class="h79-cliprect" x="0" y="0" width="${f.W}" height="${f.H}"/></clipPath>
+      <filter id="h79-sfeer" color-interpolation-filters="sRGB"><feComponentTransfer>${["R", "G", "B"].map((k, i) => `<feFunc${k} type="linear" slope="${(f.licht || [1, 1, 1])[i]}"/>`).join("")}</feComponentTransfer></filter>
+    </defs>
+    ${img(f.dicht)}
+    ${poort}
+    <path d="M${D.x},${D.y + D.h} L${D.x - D.w * 0.25},${f.ROAD - 60} H${D.x + D.w * 1.25} L${D.x + D.w},${D.y + D.h} Z" fill="url(#h79-licht)" class="h79-spill" opacity="0"/>
+    <g class="h79-voertuigen" clip-path="url(#h79-binnen)"></g>
+    ${st.regen ? `<g class="h79-regen" stroke="#c9d6ea" stroke-width="1.4" opacity=".28">${Array.from({ length: 90 }, (_, i) => { const x = (i * 173) % f.W, y = (i * 97) % f.H; return `<line x1="${x}" y1="${y}" x2="${x - 5}" y2="${y + 18}"/><line x1="${x}" y1="${y - f.H}" x2="${x - 5}" y2="${y - f.H + 18}"/>`; }).join("")}</g>` : ""}
+  </svg>
+  <button class="h79-stijlknop" type="button" aria-label="Andere garagestijl">◐ ${st.naam}</button></div>`;
+}
+
 export function hangarHtml(stijl = huidigeStijl()) {
   const st = STIJLEN[stijl];
+  if (st.foto) return fotoHtml(stijl, st);
   const poort = st.poort === "schuif"
     ? `<g class="h79-poort-l">${st.poortL}</g><g class="h79-poort-r">${st.poortR}</g>`
     : `<g clip-path="url(#h79-opening)"><g class="h79-poort"><rect x="${DOOR.x}" y="${DOOR.y}" width="${DOOR.w}" height="${DOOR.h}" fill="${st.poortOnder}"/>${st.poortSvg}</g></g>`;
@@ -72,6 +112,7 @@ export function hangarHtml(stijl = huidigeStijl()) {
       <filter id="h79-gloed" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       <clipPath id="h79-opening"><rect x="${DOOR.x}" y="${DOOR.y}" width="${DOOR.w}" height="${DOOR.h}"/></clipPath>
       <clipPath id="h79-binnen"><rect class="h79-cliprect" x="0" y="0" width="${W}" height="${H}"/></clipPath>
+      <filter id="h79-sfeer"><feComponentTransfer><feFuncR type="linear" slope=".85"/><feFuncG type="linear" slope=".85"/><feFuncB type="linear" slope=".9"/></feComponentTransfer></filter>
     </defs>
     ${st.achtergrond}
     ${st.gebouw}
@@ -104,11 +145,17 @@ export function startHangar(root) {
   const donker = svg.querySelector(".h79-donker"), spill = svg.querySelector(".h79-spill"), clip = svg.querySelector(".h79-cliprect");
   const rustig = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let open = 0, zichtbaar = true, gestopt = false;
+  const SC = el.dataset.schuif ? JSON.parse(el.dataset.schuif) : null, openRect = svg.querySelector(".h79-openrect");
+  const G = el.dataset.geo ? JSON.parse(el.dataset.geo) : { W, H, ROAD, DOOR, S: 1, BIN: 326 }, DR = G.DOOR;
   const zetPoort = (o) => { open = o;
-    if (poort) poort.setAttribute("transform", `translate(0 ${-o * (DOOR.h - 6)})`);
-    else { poortL.setAttribute("transform", `translate(${-o * (DOOR.w / 2 + 6)} 0)`); poortR.setAttribute("transform", `translate(${o * (DOOR.w / 2 + 6)} 0)`); } donker.setAttribute("opacity", String(0.55 * (1 - o))); spill.setAttribute("opacity", String(o)); };
+    if (SC) {
+      poortL.setAttribute("transform", `translate(${o * (SC.L.naar - SC.L.x)} 0)`); poortR.setAttribute("transform", `translate(${o * (SC.R.naar - SC.R.x)} 0)`);
+      const mid = SC.R.x, x0 = mid + o * (SC.open.x0 - mid), x1 = mid + o * (SC.open.x1 - mid);
+      openRect.setAttribute("x", x0); openRect.setAttribute("width", Math.max(0, x1 - x0));
+    } else if (poort) poort.setAttribute("transform", `translate(0 ${-o * (DR.h - 6 * G.S)})`);
+    else { poortL.setAttribute("transform", `translate(${-o * (DR.w / 2 + 6)} 0)`); poortR.setAttribute("transform", `translate(${o * (DR.w / 2 + 6)} 0)`); } donker?.setAttribute("opacity", String(0.55 * (1 - o))); spill?.setAttribute("opacity", String(o)); };
   zetPoort(rustig ? 1 : 0);
-  if (rustig) { laag.innerHTML = `<g transform="translate(250 ${ROAD})">${CAPRI}</g><g transform="translate(830 ${ROAD})">${CAMPER}</g>`; return; }
+  if (rustig) { laag.innerHTML = `<g transform="translate(${G.W * 0.12} ${G.ROAD}) scale(${G.S})">${VOERTUIGEN[1].svg}</g><g transform="translate(${G.W * 0.62} ${G.ROAD}) scale(${G.S})">${VOERTUIGEN[2].svg}</g>`; return; }
 
   const io = new IntersectionObserver(([x]) => { zichtbaar = x.isIntersecting; }, { threshold: 0.05 }); io.observe(el);
   const leeft = () => document.body.contains(el);
@@ -127,48 +174,50 @@ export function startHangar(root) {
   });
   const binnen = new Set();
   const maak = (v) => { const g = document.createElementNS(NS, "g"); g.innerHTML = v.svg; g.classList.add("h79-v"); laag.append(g); return g; };
-  const plaats = (g, x, y, s, naarRechts) => g.setAttribute("transform", `translate(${x} ${y}) scale(${naarRechts ? s : -s} ${s})`);
+  const plaats = (g, x, y, s, naarRechts) => { s *= G.S; g.setAttribute("transform", `translate(${x} ${y}) scale(${naarRechts ? s : -s} ${s})`); };
   const zetClip = (x, w) => { clip.setAttribute("x", x); clip.setAttribute("width", w); };
   const opening = async (doel) => { const van = open; if (van === doel) return; await tween(1500, (t) => zetPoort(van + (doel - van) * gemak(t))); };
-  const lengte = (v) => v.achter + v.voor;
+  const lengte = (v) => (v.achter + v.voor) * G.S;
+  const V = (v) => ({ voor: v.voor * G.S, achter: v.achter * G.S });
+  const W_ = G.W, ROAD_ = G.ROAD, DOOR_ = DR, BIN = G.BIN, SNEL = G.W / 1200;
 
   async function voorbij(v, rechts) {
-    const g = maak(v), L = lengte(v), van = rechts ? -v.voor - 40 : W + v.voor + 40, naar = rechts ? W + v.achter + 40 : -v.achter - 40;
-    const ms = (W + L + 80) / (0.16 + Math.random() * 0.08);
-    await tween(ms, (t) => plaats(g, van + (naar - van) * t, ROAD, 1, rechts));
+    const g = maak(v), m = V(v), L = lengte(v), van = rechts ? -m.voor - 40 : W_ + m.voor + 40, naar = rechts ? W_ + m.achter + 40 : -m.achter - 40;
+    const ms = (W_ + L + 80) / ((0.16 + Math.random() * 0.08) * SNEL);
+    await tween(ms, (t) => plaats(g, van + (naar - van) * t, ROAD_, 1, rechts));
     g.remove();
   }
   async function naarBinnen(v, rechts) {
-    const g = maak(v), midden = DOOR.x + DOOR.w / 2;
-    const stop = rechts ? midden - (v.voor - v.achter) / 2 : midden + (v.voor - v.achter) / 2;
-    const van = rechts ? -v.voor - 40 : W + v.voor + 40;
+    const g = maak(v), m = V(v), midden = DOOR_.x + DOOR_.w / 2;
+    const stop = rechts ? midden - (m.voor - m.achter) / 2 : midden + (m.voor - m.achter) / 2;
+    const van = rechts ? -m.voor - 40 : W_ + m.voor + 40;
     const poortOpen = opening(1);
-    await tween(Math.abs(stop - van) / 0.2, (t) => plaats(g, van + (stop - van) * uit(t), ROAD, 1, rechts));
+    await tween(Math.abs(stop - van) / (0.2 * SNEL), (t) => plaats(g, van + (stop - van) * uit(t), ROAD_, 1, rechts));
     await poortOpen; await wacht(400);
     await tween(1900, (t) => {
       const e = gemak(t), s = 1 - 0.45 * e;
-      plaats(g, stop + (midden - stop) * e * 0.4, ROAD - (ROAD - 326) * e, s, rechts);
-      zetClip(0 + DOOR.x * Math.min(1, t * 2.2), W - (W - DOOR.w) * Math.min(1, t * 2.2));
+      plaats(g, stop + (midden - stop) * e * 0.4, ROAD_ - (ROAD_ - BIN) * e, s, rechts);
+      zetClip(DOOR_.x * Math.min(1, t * 2.2), W_ - (W_ - DOOR_.w) * Math.min(1, t * 2.2));
       g.setAttribute("opacity", String(1 - Math.max(0, (t - 0.75) * 4)));
     });
-    g.remove(); zetClip(0, W); binnen.add(v.id);
+    g.remove(); zetClip(0, W_); binnen.add(v.id);
     await wacht(2200 + Math.random() * 2500);
     await opening(0);
   }
   async function naarBuiten(v, rechts) {
-    const g = maak(v), midden = DOOR.x + DOOR.w / 2;
+    const g = maak(v), m = V(v), midden = DOOR_.x + DOOR_.w / 2;
     await opening(1); await wacht(500);
-    zetClip(DOOR.x, DOOR.w);
+    zetClip(DOOR_.x, DOOR_.w);
     await tween(1700, (t) => {
       const e = gemak(t), s = 0.55 + 0.45 * e;
-      plaats(g, midden - (rechts ? 1 : -1) * ((v.voor - v.achter) / 2) * e, 326 + (ROAD - 326) * e, s, rechts);
-      zetClip(DOOR.x * (1 - Math.max(0, t - 0.45) / 0.55), DOOR.w + (W - DOOR.w) * Math.max(0, t - 0.45) / 0.55);
+      plaats(g, midden - (rechts ? 1 : -1) * ((m.voor - m.achter) / 2) * e, BIN + (ROAD_ - BIN) * e, s, rechts);
+      zetClip(DOOR_.x * (1 - Math.max(0, t - 0.45) / 0.55), DOOR_.w + (W_ - DOOR_.w) * Math.max(0, t - 0.45) / 0.55);
       g.setAttribute("opacity", String(Math.min(1, t * 4)));
     });
-    zetClip(0, W); binnen.delete(v.id);
+    zetClip(0, W_); binnen.delete(v.id);
     const sluit = (async () => { await wacht(900); await opening(0); })();
-    const x0 = midden - (rechts ? 1 : -1) * (v.voor - v.achter) / 2, naar = rechts ? W + v.achter + 40 : -v.achter - 40;
-    await tween(Math.abs(naar - x0) / 0.17, (t) => plaats(g, x0 + (naar - x0) * (t * t), ROAD, 1, rechts));
+    const x0 = midden - (rechts ? 1 : -1) * (m.voor - m.achter) / 2, naar = rechts ? W_ + m.achter + 40 : -m.achter - 40;
+    await tween(Math.abs(naar - x0) / (0.17 * SNEL), (t) => plaats(g, x0 + (naar - x0) * (t * t), ROAD_, 1, rechts));
     g.remove(); await sluit;
   }
   const kies = (l) => { let r = Math.random() * l.reduce((s, v) => s + v.kans, 0); for (const v of l) { r -= v.kans; if (r <= 0) return v; } return l[0]; };
@@ -178,7 +227,7 @@ export function startHangar(root) {
     let vorige = null;
     while (!gestopt && leeft()) {
       const v = kies(VOERTUIGEN.filter((x) => x.id !== vorige)); vorige = v.id;
-      const rechts = Math.random() < 0.55;
+      const rechts = v.foto ? true : Math.random() < 0.55; // foto's niet spiegelen (tekst zou achterstevoren staan)
       if (binnen.has(v.id)) await naarBuiten(v, rechts);
       else if (v.id === "multivan" ? Math.random() < 0.5 : Math.random() < 0.3) await voorbij(v, rechts);
       else await naarBinnen(v, rechts);
