@@ -56,7 +56,7 @@ const FOTO = {
   camper: { href: "beelden/camper.webp", w: 262, h: 107 },
   capri: { href: "beelden/capri.webp", w: 172, h: 65 },
 };
-const sprite = (f, x = 0) => `<image href="${f.href}" x="${x}" y="${-f.h}" width="${f.w}" height="${f.h}" preserveAspectRatio="none"/>`;
+const sprite = (f, x = 0) => `<ellipse cx="${x + f.w / 2}" cy="-1" rx="${f.w * 0.47}" ry="${Math.max(3, f.h * 0.05)}" fill="#000" opacity=".38"/><image href="${f.href}" x="${x}" y="${-f.h}" width="${f.w}" height="${f.h}" preserveAspectRatio="none" filter="url(#h79-sfeer)"/>`;
 const MULTIVAN_LIJF = MULTIVAN.replace(/<g class="h79-trailer">[\s\S]*?<\/g>/, "");
 const multivanSvg = () => (FOTO.trailer ? sprite(FOTO.trailer, -FOTO.trailer.w + 4) : MULTIVAN.match(/<g class="h79-trailer">[\s\S]*?<\/g>/)[0]) + (FOTO.multivan ? sprite(FOTO.multivan) : MULTIVAN_LIJF);
 const VOERTUIGEN = [
@@ -88,6 +88,7 @@ function fotoHtml(stijl, st) {
       <clipPath id="h79-rechts"><rect x="${sc.R.x}" y="${sc.y}" width="${sc.R.w}" height="${sc.h}"/></clipPath>
       <clipPath id="h79-openvlak"><rect class="h79-openrect" x="${sc.R.x}" y="${sc.open.y}" width="0" height="${sc.open.h}"/></clipPath>` : ""}
       <clipPath id="h79-binnen"><rect class="h79-cliprect" x="0" y="0" width="${f.W}" height="${f.H}"/></clipPath>
+      <filter id="h79-sfeer" color-interpolation-filters="sRGB"><feComponentTransfer>${["R", "G", "B"].map((k, i) => `<feFunc${k} type="linear" slope="${(f.licht || [1, 1, 1])[i]}"/>`).join("")}</feComponentTransfer></filter>
     </defs>
     ${img(f.dicht)}
     ${poort}
@@ -111,6 +112,7 @@ export function hangarHtml(stijl = huidigeStijl()) {
       <filter id="h79-gloed" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       <clipPath id="h79-opening"><rect x="${DOOR.x}" y="${DOOR.y}" width="${DOOR.w}" height="${DOOR.h}"/></clipPath>
       <clipPath id="h79-binnen"><rect class="h79-cliprect" x="0" y="0" width="${W}" height="${H}"/></clipPath>
+      <filter id="h79-sfeer"><feComponentTransfer><feFuncR type="linear" slope=".85"/><feFuncG type="linear" slope=".85"/><feFuncB type="linear" slope=".9"/></feComponentTransfer></filter>
     </defs>
     ${st.achtergrond}
     ${st.gebouw}
