@@ -23,7 +23,7 @@ export function getal(v) {
 }
 
 // ------------------------------------------------------------------ schema's (alleen bekende velden opslaan)
-const S = "s", N = "n", B = "b", A = "a", J = "j", D = "d";
+const S = "s", N = "n", B = "b", A = "a", J = "j", D = "d", DV = "dv"; // DV = 2019 | 2019-07 | 2019-07-14
 const SCHEMA = {
   werken: { datum: D, periode: S, km: N, type: S, systeem: S, titel: S, beschrijving: S, onderdelen: A, uitvoerder: S, resultaat: S, volgende_actie: S, factuur_ids: A },
   onderhoud: { naam: S, systeem: S, interval_km: N, interval_maanden: N, interval_uren: N, laatste_datum: D, laatste_km: N, laatste_uren: N, vaste_datum: D,
@@ -34,6 +34,8 @@ const SCHEMA = {
     conclusie: S, oplossing: S, verificatie: S, advies: S, logboek: J },
   metingen: { preset: S, soort: S, datum: D, bron: S, omstandigheden: S, storing_id: S, conclusie: S, waarde: N, eenheid: S, notitie: S, checklist: J, kort: S },
   beslissingen: { datum: D, onderwerp: S, keuze: S, reden: S, alternatieven: S, vervolg: S },
+  momenten: { datum: DV, titel: S, bijschrift: S, locatie: S, media: J, verhaal_id: S, volgorde: N, favoriet: B },
+  verhalen: { titel: S, van: DV, tot: DV, locatie: S, intro: S, slot: S, cover: S },
 };
 const VOERTUIG_VELDEN = { naam: S, volledige_naam: S, merk: S, model: S, uitvoering: S, bouwjaar: N, brandstof: S, rol: S, notities: S, specs: J, uitrusting: J, aandacht: A, kleur: S, foto: S };
 const FACTUUR = { voertuig: S, datum: D, leverancier: S, nummer: S, totaal: N, valuta: S, bestand: S, regels: J, notities: S };
@@ -47,7 +49,8 @@ function schoon(schema, inp, bestaand = {}) {
     if (t === S) uit[k] = String(v).slice(0, 8000);
     else if (t === N) { const x = getal(v); uit[k] = Number.isFinite(x) ? x : null; }
     else if (t === B) uit[k] = Boolean(v);
-    else if (t === D) uit[k] = /^\d{4}-\d{2}(-\d{2})?$/.test(String(v)) ? String(v) : null;
+    else if (t === D) uit[k] = /^\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?$/.test(String(v)) ? String(v) : null;
+    else if (t === DV) uit[k] = /^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$/.test(String(v)) ? String(v) : null;
     else if (t === A) uit[k] = (Array.isArray(v) ? v : String(v).split(",")).map((x) => String(x).trim()).filter(Boolean).slice(0, 200);
     else if (t === J) { const s = JSON.stringify(v); if (s.length > 200000) throw fout(413, "Te groot"); uit[k] = JSON.parse(s); }
   }
@@ -133,7 +136,7 @@ export function maakApp(cfg) {
   });
 
   // generieke lijsten
-  r("POST", "/api/voertuig/:slug/(?<col>werken|onderhoud|documenten|onderdelen|storingen|metingen|beslissingen)", ({ slug, col }, body) => {
+  r("POST", "/api/voertuig/:slug/(?<col>werken|onderhoud|documenten|onderdelen|storingen|metingen|beslissingen|momenten|verhalen)", ({ slug, col }, body) => {
     if (!SCHEMA[col]) throw fout(404, "Onbekende lijst");
     const l = op.lijst(slug, col);
     const item = { id: nieuwId(col.slice(0, 2)), ...schoon(SCHEMA[col], body) };
@@ -144,17 +147,18 @@ export function maakApp(cfg) {
     }
     l.push(item); op.zetLijst(slug, col, l); planExport(); return item;
   });
-  r("PUT", "/api/voertuig/:slug/(?<col>werken|onderhoud|documenten|onderdelen|storingen|metingen|beslissingen)/:id", ({ slug, col, id }, body) => {
+  r("PUT", "/api/voertuig/:slug/(?<col>werken|onderhoud|documenten|onderdelen|storingen|metingen|beslissingen|momenten|verhalen)/:id", ({ slug, col, id }, body) => {
     if (!SCHEMA[col]) throw fout(404, "Onbekende lijst");
     const l = op.lijst(slug, col), i = l.findIndex((x) => x.id === id);
     if (i < 0) throw fout(404, "Niet gevonden");
     l[i] = schoon(SCHEMA[col], body, l[i]); op.zetLijst(slug, col, l); planExport(); return l[i];
   });
-  r("DELETE", "/api/voertuig/:slug/(?<col>werken|onderhoud|documenten|onderdelen|storingen|metingen|beslissingen)/:id", ({ slug, col, id }) => {
+  r("DELETE", "/api/voertuig/:slug/(?<col>werken|onderhoud|documenten|onderdelen|storingen|metingen|beslissingen|momenten|verhalen)/:id", ({ slug, col, id }) => {
     if (!SCHEMA[col]) throw fout(404, "Onbekende lijst");
     const l = op.lijst(slug, col), i = l.findIndex((x) => x.id === id);
     if (i < 0) throw fout(404, "Niet gevonden");
     l.splice(i, 1); op.zetLijst(slug, col, l);
+    if (col === "verhalen") { const m = op.lijst(slug, "momenten"); for (const x of m) if (x.verhaal_id === id) x.verhaal_id = ""; op.zetLijst(slug, "momenten", m); }
     if (col === "werken") { const f = op.facturen(); for (const x of f) { x.regels = (x.regels || []).filter((rg) => rg.werk_id !== id); } op.zetFacturen(f); }
     planExport(); return { ok: true };
   });
@@ -269,9 +273,10 @@ export function maakApp(cfg) {
   }
   const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
     ".json": "application/json", ".webmanifest": "application/manifest+json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
-    ".pdf": "application/pdf", ".md": "text/markdown; charset=utf-8", ".csv": "text/csv; charset=utf-8", ".heic": "image/heic", ".webp": "image/webp" };
+    ".pdf": "application/pdf", ".md": "text/markdown; charset=utf-8", ".csv": "text/csv; charset=utf-8", ".heic": "image/heic", ".webp": "image/webp",
+    ".mp4": "video/mp4", ".m4v": "video/mp4", ".mov": "video/quicktime", ".webm": "video/webm", ".3gp": "video/3gpp", ".gif": "image/gif" };
   const VEILIG = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", "X-Frame-Options": "DENY",
-    "Content-Security-Policy": "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'self'; frame-ancestors 'none'" };
+    "Content-Security-Policy": "default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'self'; frame-ancestors 'none'" };
 
   async function handler(req, res) {
     const url = new URL(req.url, "http://x");
@@ -279,20 +284,39 @@ export function maakApp(cfg) {
     try {
       if (url.pathname === "/gezond") { res.writeHead(200, { "Content-Type": "text/plain" }); return res.end("ok"); }
       controleer(req);
+      if (url.pathname === "/deel" && req.method === "POST") { req.resume(); res.writeHead(303, { Location: "/#/deel?mislukt=1" }); return res.end(); }
       if (url.pathname === "/api/upload" && req.method === "POST") {
         const slug = url.searchParams.get("voertuig"), naam = decodeURIComponent(url.searchParams.get("naam") || "bestand");
         op.voertuig(slug);
-        const buf = await leesBody(req, cfg.maxUpload ?? 30e6);
-        if (!buf.length) throw fout(400, "Leeg bestand");
-        return stuur(200, { ref: op.bewaarBestand(slug, naam, buf), grootte: buf.length });
+        const max = cfg.maxUpload ?? 2e9, { ref, f } = op.nieuwBestandPad(slug, naam);
+        const n = await new Promise((ok, nok) => {
+          let tel = 0; const ws = fs.createWriteStream(f);
+          req.on("data", (c) => { tel += c.length; if (tel > max) { req.destroy(); ws.destroy(); fs.rmSync(f, { force: true }); nok(fout(413, "Bestand te groot (max 2 GB)")); } });
+          req.on("error", nok); ws.on("error", nok); ws.on("finish", () => ok(tel));
+          req.pipe(ws);
+        });
+        if (!n) { fs.rmSync(f, { force: true }); throw fout(400, "Leeg bestand"); }
+        return stuur(200, { ref, grootte: n });
       }
       if (url.pathname.startsWith("/api/bestand/")) {
         const ref = decodeURIComponent(url.pathname.slice("/api/bestand/".length));
         const f = op.bestandPad(ref), ext = path.extname(f).toLowerCase();
         const type = TYPES[ext] || "application/octet-stream";
-        const inline = /^(image|application\/pdf)/.test(type) && ext !== ".svg";
-        res.writeHead(200, { "Content-Type": type, "Cache-Control": "private, max-age=3600", ...VEILIG, "Content-Security-Policy": "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox",
-          "Content-Disposition": `${inline ? "inline" : "attachment"}; filename="${path.basename(f).replace(/[^\w.\-]/g, "_")}"` });
+        const inline = /^(image|video|application\/pdf)/.test(type) && ext !== ".svg";
+        const grootte = fs.statSync(f).size;
+        const kop = { "Content-Type": type, "Cache-Control": "private, max-age=86400", "Accept-Ranges": "bytes", ...VEILIG,
+          "Content-Security-Policy": "default-src 'none'; img-src 'self'; media-src 'self'; style-src 'unsafe-inline'; sandbox",
+          "Content-Disposition": `${inline ? "inline" : "attachment"}; filename="${path.basename(f).replace(/[^\w.\-]/g, "_")}"` };
+        const bereik = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || "");
+        if (bereik && (bereik[1] || bereik[2])) { // video afspelen in Safari vereist Range-ondersteuning
+          let start = bereik[1] ? Number(bereik[1]) : grootte - Number(bereik[2]);
+          let eind = bereik[1] && bereik[2] ? Number(bereik[2]) : grootte - 1;
+          start = Math.max(0, start); eind = Math.min(eind, grootte - 1);
+          if (start > eind) { res.writeHead(416, { "Content-Range": `bytes */${grootte}` }); return res.end(); }
+          res.writeHead(206, { ...kop, "Content-Range": `bytes ${start}-${eind}/${grootte}`, "Content-Length": eind - start + 1 });
+          return fs.createReadStream(f, { start, end: eind }).pipe(res);
+        }
+        res.writeHead(200, { ...kop, "Content-Length": grootte });
         return fs.createReadStream(f).pipe(res);
       }
       if (url.pathname.startsWith("/api/")) {

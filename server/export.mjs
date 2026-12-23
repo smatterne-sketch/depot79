@@ -91,6 +91,22 @@ export function voertuigMd(b, { vandaag = vandaagISO(), notities = "" } = {}) {
     for (const m of metingen.slice(0, 25)) L.push(...metingMd(m, b), ``);
   }
 
+  const momenten = b.momenten || [], verhalen = b.verhalen || [];
+  if (momenten.length || verhalen.length) {
+    L.push(`## Levensverhaal (momenten en verhalen)`, ``, `> Foto's en video's staan privé in Depot 79; hier alleen datum, plaats en bijschrift.`, ``);
+    const tel = (m) => (m.media || []).reduce((a, x) => { a[x.type === "video" ? "v" : "f"]++; return a; }, { f: 0, v: 0 });
+    const regel = (m) => { const t = tel(m); return `- ${m.datum || "datum onbekend"}${m.locatie ? `, ${m.locatie}` : ""}: ${m.titel ? `**${m.titel}** ` : ""}${m.bijschrift || ""} (${[t.f && `${t.f} foto${t.f > 1 ? "'s" : ""}`, t.v && `${t.v} video${t.v > 1 ? "'s" : ""}`].filter(Boolean).join(", ") || "geen media"})`; };
+    const sorteer = (l) => [...l].sort((a, z) => String(a.datum || "").localeCompare(String(z.datum || "")) || (a.volgorde ?? 0) - (z.volgorde ?? 0));
+    for (const v of [...verhalen].sort((a, z) => String(a.van || "").localeCompare(String(z.van || "")))) {
+      L.push(`### Verhaal: ${v.titel}${v.van ? ` (${v.van}${v.tot && v.tot !== v.van ? ` – ${v.tot}` : ""})` : ""}${v.locatie ? ` — ${v.locatie}` : ""}`);
+      if (v.intro) L.push(``, v.intro);
+      L.push(``, ...sorteer(momenten.filter((m) => m.verhaal_id === v.id)).map(regel));
+      if (v.slot) L.push(``, v.slot);
+      L.push(``);
+    }
+    const los = sorteer(momenten.filter((m) => !m.verhaal_id || !verhalen.some((v) => v.id === m.verhaal_id)));
+    if (los.length) L.push(`### Momenten`, ``, ...los.map(regel), ``);
+  }
   if (b.documenten.length) {
     L.push(`## Documenten`, ``, `| Document | Type | Datum | Status |`, `|---|---|---|---|`);
     for (const d of b.documenten) L.push(`| ${esc(d.titel)} | ${d.type} | ${d.datum || ""} | ${DOC_NL[d.status] || d.status} |`);

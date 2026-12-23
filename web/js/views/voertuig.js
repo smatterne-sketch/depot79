@@ -2,8 +2,9 @@
 import { api, upload, e, nl, datum, badge, teller, formulier, toast, vandaag, LABEL } from "../ui.js";
 import { herlaad } from "../app.js";
 import { tekenTrend } from "../grafiek.js";
+import { verhaalTab, momentForm } from "./verhaal.js";
 
-const TABS = [["overzicht", "Overzicht"], ["wie", "Wie is hij"], ["historiek", "Historiek"], ["onderhoud", "Onderhoud"], ["documenten", "Documenten"], ["problemen", "Problemen & meten"]];
+const TABS = [["overzicht", "Overzicht"], ["wie", "Wie is hij"], ["historiek", "Historiek"], ["onderhoud", "Onderhoud"], ["documenten", "Documenten"], ["problemen", "Problemen & meten"], ["verhaal", "Verhaal"]];
 const WERK_TYPES = [["onderhoud", "Onderhoud"], ["reparatie", "Reparatie"], ["vervanging", "Vervanging"], ["aanpassing", "Aanpassing"], ["controle", "Controle / meting"]];
 const DOC_TYPES = [["aankoop", "Aankoop"], ["keuring", "Keuring"], ["verzekering", "Verzekering"], ["handleiding", "Handleiding"], ["schema", "Schema"], ["factuur", "Factuur"], ["foto", "Foto"], ["officieel", "Officieel document"], ["bulletin", "Officieel bulletin"], ["overig", "Overig"]];
 const DOC_STATUS = [["digitaal", "Digitaal"], ["papier", "Op papier"], ["nog_te_digitaliseren", "Nog te digitaliseren"], ["verwijzing", "Alleen verwijzing"]];
@@ -15,7 +16,7 @@ export async function voertuigView(slug, tab) {
   if (!TABS.some(([k]) => k === tab)) tab = "overzicht";
   const telOpen = d.status.open_storingen.length;
   const tabs = `<nav class="tabs" aria-label="Onderdelen">${TABS.map(([k, l]) => `<a href="#/v/${e(slug)}/${k}" class="${k === tab ? "actief" : ""}" data-tab="${k}">${l}${k === "problemen" && telOpen ? ` <span class="tel">${telOpen}</span>` : ""}</a>`).join("")}</nav>`;
-  const R = { overzicht, wie, historiek, onderhoud, documenten, problemen }[tab](d);
+  const R = { overzicht, wie, historiek, onderhoud, documenten, problemen, verhaal: verhaalTab }[tab](d);
   return {
     titel: v.volledige_naam, sub: `${v.bouwjaar} · ${teller(v)}`, terug: "#/", behoudScroll: false,
     html: tabs + R.html,
@@ -32,7 +33,7 @@ function bindAlgemeen(root, d) {
     const acties = {
       teller: () => tellerForm(d), werk: () => werkForm(d, id), document: () => documentForm(d, id), onderdeel: () => onderdeelForm(d, id),
       onderhoud: () => onderhoudForm(d, id), uitgevoerd: () => uitgevoerdForm(d, id), beslissing: () => beslissingForm(d, id), storing: () => storingNieuw(d),
-      notitie: () => notitieForm(d), prive: () => priveForm(d), identiteit: () => identiteitForm(d), handmatig: () => handmatigForm(d, el.dataset.preset),
+      notitie: () => notitieForm(d), moment: () => momentForm(d), prive: () => priveForm(d), identiteit: () => identiteitForm(d), handmatig: () => handmatigForm(d, el.dataset.preset),
       toonprive: () => { el.closest("[data-prive]").querySelectorAll("[data-geheim]").forEach((s) => { s.textContent = s.dataset.geheim || "niet ingevuld"; }); el.remove(); },
       filter: () => { root.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("primair", b === el)); root.querySelectorAll("[data-soort]").forEach((li) => li.classList.toggle("verborgen", el.dataset.waarde !== "alle" && li.dataset.soort !== el.dataset.waarde)); },
     };
@@ -84,6 +85,7 @@ function overzicht(d) {
     <button class="knop" data-actie="document">+ Document<small>foto of bestand</small></button>
     <a class="knop" href="#/kosten?v=${e(slug)}">+ Factuur<small>privé</small></a>
     <button class="knop" data-actie="notitie">+ Notitie<small>bij voertuig</small></button>
+    <button class="knop" data-actie="moment">+ Moment<small>foto of video</small></button>
   </div>
   <div class="raster r3" style="margin-top:18px">
     <section class="kaart"><h3>Komend onderhoud</h3>
