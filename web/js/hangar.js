@@ -49,10 +49,20 @@ const CAMPER = `
   <path d="M0,-42 C60,-34 120,-54 200,-38" stroke="#e0741f" stroke-width="2" fill="none"/>
   ${wiel(52, 16)}${wiel(206, 16)}${lichten(0, 256, -40)}`;
 
+// Echte foto's (uitgeknipt, transparant). Maten in dezelfde eenheden als de tekeningen; oorsprong = achteraan op de grond.
+const FOTO = {
+  multivan: null, // volgt
+  trailer: { href: "beelden/boot-trailer.webp", w: 270, h: 114 },
+  camper: { href: "beelden/camper.webp", w: 262, h: 107 },
+  capri: null, // volgt
+};
+const sprite = (f, x = 0) => `<image href="${f.href}" x="${x}" y="${-f.h}" width="${f.w}" height="${f.h}" preserveAspectRatio="none"/>`;
+const MULTIVAN_LIJF = MULTIVAN.replace(/<g class="h79-trailer">[\s\S]*?<\/g>/, "");
+const multivanSvg = () => (FOTO.trailer ? sprite(FOTO.trailer, -FOTO.trailer.w + 4) : MULTIVAN.match(/<g class="h79-trailer">[\s\S]*?<\/g>/)[0]) + (FOTO.multivan ? sprite(FOTO.multivan) : MULTIVAN_LIJF);
 const VOERTUIGEN = [
-  { id: "multivan", svg: MULTIVAN, achter: 246, voor: 190, kans: 1.3 },
-  { id: "capri", svg: CAPRI, achter: 0, voor: 170, kans: 1 },
-  { id: "camper", svg: CAMPER, achter: 26, voor: 260, kans: 1 },
+  { id: "multivan", svg: multivanSvg(), achter: FOTO.trailer ? FOTO.trailer.w - 4 : 246, voor: FOTO.multivan?.w || 190, kans: 1.3, foto: !!FOTO.trailer || !!FOTO.multivan },
+  { id: "capri", svg: FOTO.capri ? sprite(FOTO.capri) : CAPRI, achter: 0, voor: FOTO.capri?.w || 170, kans: 1, foto: !!FOTO.capri },
+  { id: "camper", svg: FOTO.camper ? sprite(FOTO.camper) : CAMPER, achter: FOTO.camper ? 0 : 26, voor: FOTO.camper?.w || 260, kans: 1, foto: !!FOTO.camper },
 ];
 
 // ------------------------------------------------------------------ scène
@@ -143,7 +153,7 @@ export function startHangar(root) {
     } else if (poort) poort.setAttribute("transform", `translate(0 ${-o * (DR.h - 6 * G.S)})`);
     else { poortL.setAttribute("transform", `translate(${-o * (DR.w / 2 + 6)} 0)`); poortR.setAttribute("transform", `translate(${o * (DR.w / 2 + 6)} 0)`); } donker?.setAttribute("opacity", String(0.55 * (1 - o))); spill?.setAttribute("opacity", String(o)); };
   zetPoort(rustig ? 1 : 0);
-  if (rustig) { laag.innerHTML = `<g transform="translate(${G.W * 0.2} ${G.ROAD}) scale(${G.S})">${CAPRI}</g><g transform="translate(${G.W * 0.69} ${G.ROAD}) scale(${G.S})">${CAMPER}</g>`; return; }
+  if (rustig) { laag.innerHTML = `<g transform="translate(${G.W * 0.12} ${G.ROAD}) scale(${G.S})">${VOERTUIGEN[1].svg}</g><g transform="translate(${G.W * 0.62} ${G.ROAD}) scale(${G.S})">${VOERTUIGEN[2].svg}</g>`; return; }
 
   const io = new IntersectionObserver(([x]) => { zichtbaar = x.isIntersecting; }, { threshold: 0.05 }); io.observe(el);
   const leeft = () => document.body.contains(el);
@@ -215,7 +225,7 @@ export function startHangar(root) {
     let vorige = null;
     while (!gestopt && leeft()) {
       const v = kies(VOERTUIGEN.filter((x) => x.id !== vorige)); vorige = v.id;
-      const rechts = Math.random() < 0.55;
+      const rechts = v.foto ? true : Math.random() < 0.55; // foto's niet spiegelen (tekst zou achterstevoren staan)
       if (binnen.has(v.id)) await naarBuiten(v, rechts);
       else if (v.id === "multivan" ? Math.random() < 0.5 : Math.random() < 0.3) await voorbij(v, rechts);
       else await naarBinnen(v, rechts);
