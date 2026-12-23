@@ -1,6 +1,6 @@
 // Depot 79 service worker: app-schil offline, API network-first met cache als terugval (alleen lezen).
-const CACHE = "depot79-v2";
-const SCHIL = ["./", "index.html", "css/app.css", "js/app.js", "js/ui.js", "js/grafiek.js", "js/hangar.js", "js/views/garage.js", "js/views/voertuig.js",
+const CACHE = "depot79-v3";
+const SCHIL = ["./", "index.html", "css/app.css", "js/app.js", "js/ui.js", "js/grafiek.js", "js/hangar.js", "js/garagestijlen.js", "js/views/garage.js", "js/views/voertuig.js",
   "js/views/storing.js", "js/views/log.js", "js/views/kosten.js", "js/views/export.js", "manifest.webmanifest", "icon.svg", "icon-180.png"];
 self.addEventListener("install", (ev) => ev.waitUntil(caches.open(CACHE).then((c) => c.addAll(SCHIL)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (ev) => ev.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));

@@ -1,6 +1,7 @@
 // AI-export: wat Muse, Claude AI, ChatGPT en Craft Agents lezen. Plus instellingen.
 import { api, e, toast } from "../ui.js";
 import { herlaad } from "../app.js";
+import { STIJLEN, STIJL_VOLGORDE, huidigeStijl, zetStijl } from "../hangar.js";
 
 export async function exportView() {
   const [info, { voertuigen }] = await Promise.all([api("/api/info"), api("/api/garage")]);
@@ -21,12 +22,15 @@ export async function exportView() {
     <details style="margin-top:10px"><summary>Voorbeeld bekijken</summary><pre data-voorbeeld style="white-space:pre-wrap;font-size:.82rem;max-height:420px;overflow:auto"></pre></details></section>
   <div class="sectie"><h2>Instellingen</h2></div>
   <section class="kaart"><div class="veld"><label for="thema">Weergave</label><select id="thema" data-thema><option value="licht" ${thema === "licht" ? "selected" : ""}>Licht</option><option value="donker" ${thema === "donker" ? "selected" : ""}>Donker (garage)</option></select></div>
+    <div class="veld"><label for="stijl">Garagestijl op het startscherm</label><select id="stijl" data-stijl>${STIJL_VOLGORDE.map((k) => `<option value="${k}" ${k === huidigeStijl() ? "selected" : ""}>${e(STIJLEN[k].naam)}</option>`).join("")}</select>
+      <span class="hulp zacht klein">Ook te wisselen met de knop rechtsboven in de scène.</span></div>
     <dl class="kv klein"><dt>Versie</dt><dd>${e(info.versie)}</dd><dt>Toegang</dt><dd>${info.toegang === "open" ? "open (alleen voor lokaal testen!)" : `alleen via Tailscale, eigenaar ${e(info.eigenaar || "wordt bij eerste bezoek vastgelegd")}`}</dd><dt>Vandaag</dt><dd>${e(info.vandaag)}</dd></dl></section>`;
   const bind = (root) => {
     root.querySelector("[data-nu]").onclick = async () => { await api("/api/export", { method: "POST" }); toast("Geëxporteerd naar de vault"); herlaad(); };
     const haal = async () => { const r = await fetch("/api/export/alles.md"); if (!r.ok) throw new Error("Export mislukt"); return r.text(); };
     root.querySelector("details").addEventListener("toggle", async (ev) => { if (ev.target.open) root.querySelector("[data-voorbeeld]").textContent = await haal(); }, { once: true });
     root.querySelector("[data-kopieer]").onclick = async () => { try { await navigator.clipboard.writeText(await haal()); toast("Gekopieerd"); } catch { toast("Kopiëren lukt hier niet; gebruik de download.", true); } };
+    root.querySelector("[data-stijl]").onchange = (ev) => { zetStijl(ev.target.value); toast(`Garagestijl: ${STIJLEN[ev.target.value].naam}`); };
     root.querySelector("[data-thema]").onchange = (ev) => { document.documentElement.dataset.thema = ev.target.value; localStorage.setItem("depot79-thema", ev.target.value); };
   };
   return { titel: "AI-export", sub: "Gedeeld geheugen voor je AI's", html, bind };
