@@ -87,7 +87,8 @@ export function analyseerCsv(tekst, naam, preset) {
   if (preset === "AIR" && afwijkingen.some((a) => a.regel === "A1"))
     conclusie.splice(conclusie.length - 1, 0, `Drukval over de intercooler: ${afwijkingen.filter((a) => a.regel === "A1").length}×. Lekspoor tussen turbo en inlaat: rooktest aangewezen.`);
   return {
-    samenvatting: res.samenvatting, afwijkingen, conclusie_auto: conclusie, waarschuwingen: res.waarschuwingen.concat(extraInfo),
+    samenvatting: res.samenvatting, afwijkingen, conclusie_auto: conclusie,
+    waarschuwingen: res.waarschuwingen.filter((w) => !(preset === "AIR" && /Raildruk|R1–R4/.test(w)) && !(preset === "FUEL" && /turbodruk|0x0B|overboost/i.test(w))).concat(extraInfo),
     herkomst: log.herkomst, reeks: verdun(log.df), kort: conclusie[0],
   };
 }

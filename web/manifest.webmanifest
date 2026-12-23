@@ -1,0 +1,16 @@
+{
+  "name": "Depot 79",
+  "short_name": "Depot 79",
+  "description": "Garage voor al mijn voertuigen",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#121417",
+  "theme_color": "#e0741f",
+  "lang": "nl-BE",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

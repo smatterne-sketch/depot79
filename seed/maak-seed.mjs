@@ -180,8 +180,8 @@ V.capri = {
     uitrusting: [],
     kernwaarde: { naam: "Laadstand", eenheid: "%", preset: "LAADSTAND" },
     presets: ["LAADSTAND"],
-    aandacht: ["Laadstand komt nog handmatig: FordConnect-ontwikkelaarsregistratie lukte niet (13/12/2026)."],
-    notities: "Onderhoud en keuring lopen mogelijk via Eurofleet/leasemaatschappij: te bevestigen.",
+    aandacht: [],
+    notities: "Laadstand komt nog handmatig: FordConnect-ontwikkelaarsregistratie lukte niet (13/12/2026). Onderhoud en keuring lopen mogelijk via Eurofleet/leasemaatschappij: te bevestigen.",
   },
   onderdelen: [], werken: [],
   onderhoud: [

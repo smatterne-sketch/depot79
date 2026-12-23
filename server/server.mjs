@@ -14,6 +14,14 @@ export const VERSIE = "1.0.0";
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const WEB = path.resolve(HIER, "..", "web");
 
+// "206.512" = 206512 (duizendtal), "78,5" en "78.5" = 78,5
+export function getal(v) {
+  if (typeof v === "number") return v;
+  const t = String(v ?? "").trim().replace(/\s/g, "");
+  if (t === "") return NaN;
+  return /^-?\d+\.\d{1,2}$/.test(t) ? Number(t) : Number(t.replace(/\./g, "").replace(",", "."));
+}
+
 // ------------------------------------------------------------------ schema's (alleen bekende velden opslaan)
 const S = "s", N = "n", B = "b", A = "a", J = "j", D = "d";
 const SCHEMA = {
@@ -37,7 +45,7 @@ function schoon(schema, inp, bestaand = {}) {
     const v = inp[k];
     if (v === null || v === "") { uit[k] = t === A ? [] : t === S ? "" : null; continue; }
     if (t === S) uit[k] = String(v).slice(0, 8000);
-    else if (t === N) { const x = Number(String(v).replace(/\./g, "").replace(",", ".")); uit[k] = Number.isFinite(typeof v === "number" ? v : x) ? (typeof v === "number" ? v : x) : null; }
+    else if (t === N) { const x = getal(v); uit[k] = Number.isFinite(x) ? x : null; }
     else if (t === B) uit[k] = Boolean(v);
     else if (t === D) uit[k] = /^\d{4}-\d{2}(-\d{2})?$/.test(String(v)) ? String(v) : null;
     else if (t === A) uit[k] = (Array.isArray(v) ? v : String(v).split(",")).map((x) => String(x).trim()).filter(Boolean).slice(0, 200);
@@ -108,7 +116,7 @@ export function maakApp(cfg) {
     const nieuw = schoon(VOERTUIG_VELDEN, body, v);
     if (body.teller) {
       const t = { ...v.teller };
-      if ("waarde" in body.teller) { const w = Number(String(body.teller.waarde).replace(/\./g, "").replace(",", ".")); t.waarde = body.teller.waarde === "" || body.teller.waarde === null || !Number.isFinite(w) ? null : w; }
+      if ("waarde" in body.teller) { const w = getal(body.teller.waarde); t.waarde = body.teller.waarde === "" || body.teller.waarde === null || !Number.isFinite(w) ? null : w; }
       if ("exact" in body.teller) t.exact = Boolean(body.teller.exact);
       t.weergave = t.exact ? "" : (body.teller.weergave ?? t.weergave ?? "");
       if (t.exact) t.weergave = "";

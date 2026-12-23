@@ -10,5 +10,10 @@
     "test:ui": "node tests/ui.test.mjs",
     "seed": "node seed/maak-seed.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.43.1"
+  }
 }
