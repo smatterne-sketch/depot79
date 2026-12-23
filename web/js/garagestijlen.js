@@ -172,7 +172,7 @@ export const STIJLEN = {
   // ---------------------------------------------------------------- 4. Hong Kong hotspot
   hk: {
     naam: "Hong Kong", poort: "rol",
-    foto: { dicht: "beelden/hongkong-dicht.jpg", open: "beelden/hongkong-open.jpg", W: 1536, H: 1024, DOOR: { x: 540, y: 460, w: 458, h: 228 }, ROAD: 985, S: 2.75, poort: "rol", licht: [0.66, 0.56, 0.74] },
+    foto: { dicht: "beelden/hongkong-dicht.jpg", open: "beelden/hongkong-open.jpg", W: 1536, H: 1024, DOOR: { x: 540, y: 460, w: 458, h: 228 }, ROAD: 985, S: 2.75, poort: "rol", licht: [0.6, 0.57, 0.66] },
     achtergrond: `
       <linearGradient id="h79-lucht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05060f"/><stop offset=".7" stop-color="#1b0f2e"/><stop offset="1" stop-color="#3a1640"/></linearGradient>
       <rect width="${W}" height="${H}" fill="url(#h79-lucht)"/>
